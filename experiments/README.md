@@ -93,6 +93,11 @@ The FPGA synthesis is a separate flow that needs Vivado; see
 [`../hardware/synth/`](../hardware/synth/README.md). Its stored summary is
 what the FPGA table reads.
 
+`full` estimates with one decoder clock per escape distance, as the paper does.
+Re-estimating with each decoder at its own post-route clock is a separate,
+optional flow that needs Vivado; see the synthesis section of
+[`generate/README.md`](generate/README.md).
+
 ## Running your own experiment
 
 The scripts under `generate/` are independent programs with their own

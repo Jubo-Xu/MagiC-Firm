@@ -38,7 +38,8 @@ def mask_fingerprint(folder, partial):
     return h.hexdigest()[:16]
 
 
-def result_fingerprint(folder, partial, *, mb_shots, mb_seed, mb_freq_hz, control_latency=None):
+def result_fingerprint(folder, partial, *, mb_shots, mb_seed, mb_freq_hz, mb_freq_partial_hz=None,
+                       control_latency=None):
     """Every input an estimator result depends on: the mask fingerprint plus the
     sha of the MB characterization file(s) and of the control-latency profile.
     Recorded in the result JSON (config.inputs) and compared before reuse."""
@@ -47,9 +48,10 @@ def result_fingerprint(folder, partial, *, mb_shots, mb_seed, mb_freq_hz, contro
         return hashlib.sha256(pathlib.Path(path).read_bytes()).hexdigest()[:16] if path and pathlib.Path(path).exists() else None
     mbdir = paths.RESULT / "mb_characterization"
     ftag = f"{mb_freq_hz / 1e6:g}MHz"
+    ptag = f"{(mb_freq_partial_hz or mb_freq_hz) / 1e6:g}MHz"
     fp = {"mask_sha": mask_fingerprint(folder, partial),
           "mb_complete_sha": sha(mbdir / f"{folder.name}__complete__s{mb_seed}_n{mb_shots}_{ftag}_realsched.json"),
-          "mb_partial_sha": sha(mbdir / f"{folder.name}__{partial}__s{mb_seed}_n{mb_shots}_{ftag}_realsched.json") if partial else None,
+          "mb_partial_sha": sha(mbdir / f"{folder.name}__{partial}__s{mb_seed}_n{mb_shots}_{ptag}_realsched.json") if partial else None,
           "control_latency_sha": sha(control_latency)}
     return fp
 

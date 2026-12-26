@@ -1,0 +1,1342 @@
+{
+ "end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 11,
+  "p": 0.001,
+  "frequency_hz": 51000000.0,
+  "partial_tag": "partial_qexp200_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 20.814518008501434,
+   "gate_us": 11.5832931451,
+   "feedback_us": 1.2027309951680314,
+   "gap_decode_us": 8.02849386778872,
+   "p99_us": 52.311461,
+   "ler": 5.81e-05,
+   "errors": 581,
+   "accept": 0.49413877294471625,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 629.2078831727758,
+  "th_star": 43,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp200_cl_wc15__pcp_tc35_tl0_th43__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 17.983825269771444,
+   "gate_us": 11.568537816,
+   "feedback_us": 1.1998482658012095,
+   "gap_decode_us": 5.215439188024475,
+   "p99_us": 49.606372,
+   "ler": 7.7e-05,
+   "errors": 77,
+   "accept": 0.4950558769568321,
+   "epochs": 1000000,
+   "tier3_share": 0.3660156021810182
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.13599607435415173,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 20.500887246425606,
+     "gate_us": 11.409410856000001,
+     "feedback_us": 1.1784574618009647,
+     "gap_decode_us": 7.913018928778556,
+     "p99_us": 50.122122,
+     "ler": 7.3e-05,
+     "errors": 73,
+     "accept": 0.5019513358179925,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 20.80391519110412,
+     "gate_us": 11.575258309999999,
+     "feedback_us": 1.2007639702012163,
+     "gap_decode_us": 8.027892911055613,
+     "p99_us": 52.435522,
+     "ler": 6e-05,
+     "errors": 60,
+     "accept": 0.4947648926706518,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.2721267397310183,
+   "tc_b": 33.544253479462036,
+   "baseline": {
+    "prep_us": 20.583349253058362,
+    "gate_us": 11.454542382949711,
+    "feedback_us": 1.1845276592067078,
+    "gap_decode_us": 7.94427921105553,
+    "accept": 0.49999571247404434,
+    "tc": 33.544253479462036,
+    "ler": 7.34268861585853e-05,
+    "errors": 674,
+    "ler_source": "table"
+   },
+   "reduction": 0.1262925654774414,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 45,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp200_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "84d792a9ccebd55c",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9173687,
+    "E_base": 532,
+    "ler_base": 5.799195023767434e-05,
+    "n_pcp": 9179199,
+    "E_pcp": 674,
+    "ler_pcp": 7.34268861585853e-05,
+    "grid": {
+     "29": {
+      "n": 9478819,
+      "E": 1168,
+      "ler": 0.00012322210182513243
+     },
+     "31": {
+      "n": 9357788,
+      "E": 836,
+      "ler": 8.933735194684897e-05
+     },
+     "33": {
+      "n": 9305852,
+      "E": 737,
+      "ler": 7.91974770284333e-05
+     },
+     "35": {
+      "n": 9173687,
+      "E": 532,
+      "ler": 5.799195023767434e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 60000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 13,
+  "p": 0.001,
+  "frequency_hz": 48000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 25.226069308737863,
+   "gate_us": 11.586461835800002,
+   "feedback_us": 1.2328990851901123,
+   "gap_decode_us": 12.406708387803095,
+   "p99_us": 61.370952,
+   "ler": 6.18e-05,
+   "errors": 618,
+   "accept": 0.49394085226234047,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 667.7192115786243,
+  "th_star": 40,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th40__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 19.91676827650318,
+   "gate_us": 11.582041621,
+   "feedback_us": 1.2322896288028438,
+   "gap_decode_us": 7.102437026544965,
+   "p99_us": 56.15888999999999,
+   "ler": 6.4e-05,
+   "errors": 64,
+   "accept": 0.4941294945401162,
+   "epochs": 1000000,
+   "tier3_share": 0.38989781896182407
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.21046881966647235,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 24.867765725055325,
+     "gate_us": 11.423164887999999,
+     "feedback_us": 1.2105399644032617,
+     "gap_decode_us": 12.234060872411133,
+     "p99_us": 58.782351999999996,
+     "ler": 7.4e-05,
+     "errors": 74,
+     "accept": 0.5009849363849328,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 25.232448785991533,
+     "gate_us": 11.588018617,
+     "feedback_us": 1.2330935880028242,
+     "gap_decode_us": 12.411336580735986,
+     "p99_us": 61.245352,
+     "ler": 5e-05,
+     "errors": 50,
+     "accept": 0.4938795970930247,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.23671945446996248,
+   "tc_b": 33.473438908939926,
+   "baseline": {
+    "prep_us": 24.95409330029458,
+    "gate_us": 11.462188972796218,
+    "feedback_us": 1.2158788458780712,
+    "gap_decode_us": 12.27602548137657,
+    "accept": 0.49930296434392835,
+    "tc": 33.473438908939926,
+    "ler": 7.213397916853495e-05,
+    "errors": 662,
+    "ler_source": "table"
+   },
+   "reduction": 0.20186367675927275,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 41,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "156e578f3cb1810f",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9172564,
+    "E_base": 532,
+    "ler_base": 5.799905021104241e-05,
+    "n_pcp": 9177367,
+    "E_pcp": 662,
+    "ler_pcp": 7.213397916853495e-05,
+    "grid": {
+     "29": {
+      "n": 9477889,
+      "E": 1115,
+      "ler": 0.0001176422302476849
+     },
+     "31": {
+      "n": 9357034,
+      "E": 806,
+      "ler": 8.613840667886854e-05
+     },
+     "33": {
+      "n": 9305036,
+      "E": 712,
+      "ler": 7.651770503628357e-05
+     },
+     "35": {
+      "n": 9172564,
+      "E": 532,
+      "ler": 5.799905021104241e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 58000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 15,
+  "p": 0.001,
+  "frequency_hz": 42000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 32.50752641299746,
+   "gate_us": 11.5863510193,
+   "feedback_us": 1.2462608040124723,
+   "gap_decode_us": 19.674914591373426,
+   "p99_us": 76.15404600000001,
+   "ler": 6.08e-05,
+   "errors": 608,
+   "accept": 0.493940949853386,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 657.3153120237519,
+  "th_star": 43,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th43__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 22.481074231952398,
+   "gate_us": 11.584624888,
+   "feedback_us": 1.2462154680114785,
+   "gap_decode_us": 9.650233875833054,
+   "p99_us": 68.04624599999998,
+   "ler": 7.9e-05,
+   "errors": 79,
+   "accept": 0.4939564429208632,
+   "epochs": 1000000,
+   "tier3_share": 0.3582636443118446
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.30843479302799826,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 32.04007570104851,
+     "gate_us": 11.423159784,
+     "feedback_us": 1.2237991006118054,
+     "gap_decode_us": 19.3931168158091,
+     "p99_us": 71.827046,
+     "ler": 8.5e-05,
+     "errors": 85,
+     "accept": 0.5009595880909883,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 32.510980045142624,
+     "gate_us": 11.589809558999999,
+     "feedback_us": 1.2469218188114704,
+     "gap_decode_us": 19.674248666700656,
+     "p99_us": 76.265046,
+     "ler": 6.2e-05,
+     "errors": 62,
+     "accept": 0.49373889704655266,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.3599273060682716,
+   "tc_b": 33.719854612136544,
+   "baseline": {
+    "prep_us": 32.20956703303415,
+    "gate_us": 11.483141588572632,
+    "feedback_us": 1.2321215982823865,
+    "gap_decode_us": 19.494303845550487,
+    "accept": 0.49836066421541325,
+    "tc": 33.719854612136544,
+    "ler": 7.059429432895045e-05,
+    "errors": 3239,
+    "ler_source": "table"
+   },
+   "reduction": 0.3020373664478073,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 47,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 100000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "771170818d6af0ed",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 50000000,
+    "n_base": 45860208,
+    "E_base": 2649,
+    "ler_base": 5.77624942302922e-05,
+    "n_pcp": 45881895,
+    "E_pcp": 3239,
+    "ler_pcp": 7.059429432895045e-05,
+    "grid": {
+     "29": {
+      "n": 47390968,
+      "E": 5845,
+      "ler": 0.00012333573772960283
+     },
+     "31": {
+      "n": 46784071,
+      "E": 4161,
+      "ler": 8.894052849740246e-05
+     },
+     "33": {
+      "n": 46523640,
+      "E": 3620,
+      "ler": 7.780990481398274e-05
+     },
+     "35": {
+      "n": 45860208,
+      "E": 2649,
+      "ler": 5.77624942302922e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 59000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 17,
+  "p": 0.001,
+  "frequency_hz": 38000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 41.12365728311381,
+   "gate_us": 11.5843921543,
+   "feedback_us": 1.2188540095149112,
+   "gap_decode_us": 28.320411116409943,
+   "p99_us": 91.76113799999999,
+   "ler": 5.77e-05,
+   "errors": 577,
+   "accept": 0.4941535458605375,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 625.0416485978573,
+  "th_star": 37,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th37__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 23.999122004259167,
+   "gate_us": 11.570909807,
+   "feedback_us": 1.2166739550049708,
+   "gap_decode_us": 11.211538242310487,
+   "p99_us": 80.56553799999999,
+   "ler": 6.4e-05,
+   "errors": 64,
+   "accept": 0.4948351580379786,
+   "epochs": 1000000,
+   "tier3_share": 0.40871355229789075
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.41641566947612696,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 40.52381421070437,
+     "gate_us": 11.412378499,
+     "feedback_us": 1.1951820676047569,
+     "gap_decode_us": 27.91625364428147,
+     "p99_us": 87.21213799999998,
+     "ler": 6.8e-05,
+     "errors": 68,
+     "accept": 0.5016861672079861,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 41.11660639775156,
+     "gate_us": 11.577438616,
+     "feedback_us": 1.2175435364049758,
+     "gap_decode_us": 28.321624245531655,
+     "p99_us": 91.55393799999999,
+     "ler": 4.8e-05,
+     "errors": 48,
+     "accept": 0.4945617984640889,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.18095579904452844,
+   "tc_b": 33.36191159808906,
+   "baseline": {
+    "prep_us": 40.63108339457885,
+    "gate_us": 11.44224708436212,
+    "feedback_us": 1.19922850505931,
+    "gap_decode_us": 27.98960780533986,
+    "accept": 0.5003969713692463,
+    "tc": 33.36191159808906,
+    "ler": 7.331799211542889e-05,
+    "errors": 673,
+    "ler_source": "table"
+   },
+   "reduction": 0.409340829748556,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 39,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "6635bbbe53a10ae7",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9173860,
+    "E_base": 518,
+    "ler_base": 5.646478145513448e-05,
+    "n_pcp": 9179193,
+    "E_pcp": 673,
+    "ler_pcp": 7.331799211542889e-05,
+    "grid": {
+     "29": {
+      "n": 9479111,
+      "E": 1147,
+      "ler": 0.0001210029083951016
+     },
+     "31": {
+      "n": 9358388,
+      "E": 812,
+      "ler": 8.676707997146518e-05
+     },
+     "33": {
+      "n": 9306677,
+      "E": 717,
+      "ler": 7.704146173763203e-05
+     },
+     "35": {
+      "n": 9173860,
+      "E": 518,
+      "ler": 5.646478145513448e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 56000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 19,
+  "p": 0.001,
+  "frequency_hz": 32000000.0,
+  "partial_tag": "partial_qexp300_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 56.087237398101465,
+   "gate_us": 11.5854552199,
+   "feedback_us": 1.232374005110322,
+   "gap_decode_us": 43.26940818094061,
+   "p99_us": 119.246914,
+   "ler": 5.42e-05,
+   "errors": 542,
+   "accept": 0.4941025647233596,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 588.5617869072912,
+  "th_star": 36,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp300_cl_wc15__pcp_tc35_tl0_th36__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 28.40390035589177,
+   "gate_us": 11.56885605,
+   "feedback_us": 1.229836640002901,
+   "gap_decode_us": 15.605207666385597,
+   "p99_us": 106.36451400000001,
+   "ler": 6.6e-05,
+   "errors": 66,
+   "accept": 0.4948902580852696,
+   "epochs": 1000000,
+   "tier3_share": 0.4142567985549204
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.4935764057287436,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 55.24744298185741,
+     "gate_us": 11.408173581,
+     "feedback_us": 1.207781686003327,
+     "gap_decode_us": 42.63148771527978,
+     "p99_us": 114.584714,
+     "ler": 7e-05,
+     "errors": 70,
+     "accept": 0.5018644263438675,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 56.05678255671785,
+     "gate_us": 11.574721495,
+     "feedback_us": 1.230625884002881,
+     "gap_decode_us": 43.2514351781651,
+     "p99_us": 119.04771400000001,
+     "ler": 5.2e-05,
+     "errors": 52,
+     "accept": 0.4946442394968479,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.3876258754964577,
+   "tc_b": 33.775251750992915,
+   "baseline": {
+    "prep_us": 55.56116394313662,
+    "gate_us": 11.47273186197636,
+    "feedback_us": 1.2166366882529185,
+    "gap_decode_us": 42.87179539334251,
+    "accept": 0.49906569509604354,
+    "tc": 33.775251750992915,
+    "ler": 6.909355790846607e-05,
+    "errors": 634,
+    "ler_source": "table"
+   },
+   "reduction": 0.48878140161063965,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 37,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp300_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "9e63d8a74359d3cc",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9171287,
+    "E_base": 526,
+    "ler_base": 5.735291022950214e-05,
+    "n_pcp": 9175964,
+    "E_pcp": 634,
+    "ler_pcp": 6.909355790846607e-05,
+    "grid": {
+     "29": {
+      "n": 9478123,
+      "E": 1200,
+      "ler": 0.00012660734620135232
+     },
+     "31": {
+      "n": 9355962,
+      "E": 819,
+      "ler": 8.753776468951028e-05
+     },
+     "33": {
+      "n": 9304118,
+      "E": 712,
+      "ler": 7.652525473129211e-05
+     },
+     "35": {
+      "n": 9171287,
+      "E": 526,
+      "ler": 5.735291022950214e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 53000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 3,
+  "d2": 21,
+  "p": 0.001,
+  "frequency_hz": 27000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json",
+   "prep_us": 76.06507034889742,
+   "gate_us": 11.5865299578,
+   "feedback_us": 1.2325317619899825,
+   "gap_decode_us": 63.246008639536875,
+   "p99_us": 155.87619000000004,
+   "ler": 5.76e-05,
+   "errors": 576,
+   "accept": 0.494053473581281,
+   "epochs": 10000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 624.0,
+  "th_star": 41,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th41__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 35.88118924802277,
+   "gate_us": 11.575440191,
+   "feedback_us": 1.2307598100029098,
+   "gap_decode_us": 23.074989246988878,
+   "p99_us": 146.17564500000003,
+   "ler": 7.1e-05,
+   "errors": 71,
+   "accept": 0.4946026485971832,
+   "epochs": 1000000,
+   "tier3_share": 0.371863539129252
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.52828296768225,
+  "tc_matched": {
+   "grid": {
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 74.96455324937304,
+     "gate_us": 11.414948313,
+     "feedback_us": 1.208796658803338,
+     "gap_decode_us": 62.34080827634051,
+     "p99_us": 151.57419000000002,
+     "ler": 9e-05,
+     "errors": 90,
+     "accept": 0.501539475419801,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "35": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 76.06227913361707,
+     "gate_us": 11.581410854,
+     "feedback_us": 1.231565310802896,
+     "gap_decode_us": 63.24930296761831,
+     "p99_us": 156.01219000000003,
+     "ler": 5.9e-05,
+     "errors": 59,
+     "accept": 0.49435178369538835,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    33,
+    35
+   ],
+   "q": 0.13957327967508226,
+   "tc_b": 33.27914655935017,
+   "baseline": {
+    "prep_us": 75.11776645122121,
+    "gate_us": 11.438182035790417,
+    "feedback_us": 1.211974554236697,
+    "gap_decode_us": 62.467609859969556,
+    "accept": 0.5005362657125313,
+    "tc": 33.27914655935017,
+    "ler": 7.061170330139135e-05,
+    "errors": 648,
+    "ler_source": "table"
+   },
+   "reduction": 0.522334183467466,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 39,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "65b14853cd954aca",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9171917,
+    "E_base": 520,
+    "ler_base": 5.669480000745755e-05,
+    "n_pcp": 9176949,
+    "E_pcp": 648,
+    "ler_pcp": 7.061170330139135e-05,
+    "grid": {
+     "29": {
+      "n": 9478486,
+      "E": 1096,
+      "ler": 0.00011563028103855404
+     },
+     "31": {
+      "n": 9356455,
+      "E": 780,
+      "ler": 8.336490690117144e-05
+     },
+     "33": {
+      "n": 9304340,
+      "E": 678,
+      "ler": 7.286922017037211e-05
+     },
+     "35": {
+      "n": 9171917,
+      "E": 520,
+      "ler": 5.669480000745755e-05
+     }
+    }
+   },
+   "cap": 69
+  },
+  "frequency_partial_hz": 58000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 5,
+  "d2": 11,
+  "p": 0.001,
+  "frequency_hz": 37000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w16_csq14f29.json",
+   "prep_us": 140.7163770979823,
+   "gate_us": 107.90952614,
+   "feedback_us": 15.040422654808202,
+   "gap_decode_us": 17.766428304169352,
+   "p99_us": 544.6953809999993,
+   "ler": 1.7e-05,
+   "errors": 17,
+   "accept": 0.051324872017582256,
+   "epochs": 1000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 25.246211251235323,
+  "th_star": 57,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th57__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 135.8831043198623,
+   "gate_us": 107.88296954,
+   "feedback_us": 15.036564569208855,
+   "gap_decode_us": 12.963570210939686,
+   "p99_us": 538.6769979999996,
+   "ler": 2.3e-05,
+   "errors": 23,
+   "accept": 0.05133773561261243,
+   "epochs": 1000000,
+   "tier3_share": 0.03294475972373932
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.0343476209222936,
+  "tc_matched": {
+   "grid": {
+    "31": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc31__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 140.3248640097786,
+     "gate_us": 107.610171224,
+     "feedback_us": 14.997548223208783,
+     "gap_decode_us": 17.71714456356865,
+     "p99_us": 541.6674249999992,
+     "ler": 3.7e-05,
+     "errors": 37,
+     "accept": 0.051468183989905235,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 140.50328192359495,
+     "gate_us": 107.74698446000001,
+     "feedback_us": 15.017085030008825,
+     "gap_decode_us": 17.739212434582715,
+     "p99_us": 542.4468169999993,
+     "ler": 2e-05,
+     "errors": 20,
+     "accept": 0.05140278191855743,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    31,
+    33
+   ],
+   "q": 0.7324402578304252,
+   "tc_b": 32.46488051566085,
+   "baseline": {
+    "prep_us": 140.4555444725758,
+    "gate_us": 107.71037874585046,
+    "feedback_us": 15.01185776701859,
+    "gap_decode_us": 17.73330796070396,
+    "accept": 0.051420280879904606,
+    "tc": 32.46488051566085,
+    "ler": 3.528621110921143e-05,
+    "errors": 349,
+    "ler_source": "table"
+   },
+   "reduction": 0.03255435853303956,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 55,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "efd11773c90708dd",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9888103,
+    "E_base": 264,
+    "ler_base": 2.669875101422386e-05,
+    "n_pcp": 9890549,
+    "E_pcp": 349,
+    "ler_pcp": 3.528621110921143e-05,
+    "grid": {
+     "29": {
+      "n": 9931287,
+      "E": 547,
+      "ler": 5.5078460626502887e-05
+     },
+     "31": {
+      "n": 9916654,
+      "E": 491,
+      "ler": 4.9512668285088905e-05
+     },
+     "33": {
+      "n": 9903853,
+      "E": 298,
+      "ler": 3.0089299588756014e-05
+     },
+     "35": {
+      "n": 9888103,
+      "E": 264,
+      "ler": 2.669875101422386e-05
+     }
+    }
+   },
+   "cap": 117
+  },
+  "frequency_partial_hz": 45000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 5,
+  "d2": 13,
+  "p": 0.001,
+  "frequency_hz": 34000000.0,
+  "partial_tag": "partial_qexp250_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w16_csq14f29.json",
+   "prep_us": 149.78643106646987,
+   "gate_us": 107.861624403,
+   "feedback_us": 14.409731063603568,
+   "gap_decode_us": 27.515075599810853,
+   "p99_us": 549.1628750000009,
+   "ler": 2.1e-05,
+   "errors": 21,
+   "accept": 0.051340511010588674,
+   "epochs": 1000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 30.165151389911678,
+  "th_star": 71,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th71__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 141.66885757223517,
+   "gate_us": 107.845498268,
+   "feedback_us": 14.407466686003636,
+   "gap_decode_us": 19.415892617981058,
+   "p99_us": 543.8382550000007,
+   "ler": 2.6e-05,
+   "errors": 26,
+   "accept": 0.051348390769674894,
+   "epochs": 1000000,
+   "tier3_share": 0.02150239537675521
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.05419431811304998,
+  "tc_matched": {
+   "grid": {
+    "31": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc31__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 149.35512266329894,
+     "gate_us": 107.552471981,
+     "feedback_us": 14.367360159203608,
+     "gap_decode_us": 27.435290523047485,
+     "p99_us": 550.0600530000007,
+     "ler": 4.8e-05,
+     "errors": 48,
+     "accept": 0.05148825514284001,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 149.55577594743917,
+     "gate_us": 107.697077781,
+     "feedback_us": 14.38718870160361,
+     "gap_decode_us": 27.471509464784205,
+     "p99_us": 550.9833930000008,
+     "ler": 2.7e-05,
+     "errors": 27,
+     "accept": 0.05141901307477523,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    31,
+    33
+   ],
+   "q": 0.8401906962120594,
+   "tc_b": 32.68038139242412,
+   "baseline": {
+    "prep_us": 149.52370968579797,
+    "gate_us": 107.67396842877831,
+    "feedback_us": 14.384019916047537,
+    "gap_decode_us": 27.465721340921327,
+    "accept": 0.0514300786014655,
+    "tc": 32.68038139242412,
+    "ler": 3.2345619412546946e-05,
+    "errors": 320,
+    "ler_source": "table"
+   },
+   "reduction": 0.052532485517304384,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 53,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "cccda9566805a5be",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9891104,
+    "E_base": 247,
+    "ler_base": 2.4971934376587284e-05,
+    "n_pcp": 9893148,
+    "E_pcp": 320,
+    "ler_pcp": 3.2345619412546946e-05,
+    "grid": {
+     "29": {
+      "n": 9933446,
+      "E": 541,
+      "ler": 5.4462469519641016e-05
+     },
+     "31": {
+      "n": 9918907,
+      "E": 481,
+      "ler": 4.849324628207523e-05
+     },
+     "33": {
+      "n": 9906319,
+      "E": 290,
+      "ler": 2.9274244045644e-05
+     },
+     "35": {
+      "n": 9891104,
+      "E": 247,
+      "ler": 2.4971934376587284e-05
+     }
+    }
+   },
+   "cap": 117
+  },
+  "frequency_partial_hz": 47000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 5,
+  "d2": 15,
+  "p": 0.001,
+  "frequency_hz": 26000000.0,
+  "partial_tag": "partial_qexp450_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w16_csq14f29.json",
+   "prep_us": 173.46219489954194,
+   "gate_us": 107.866983207,
+   "feedback_us": 14.55413160476593,
+   "gap_decode_us": 51.041080086616475,
+   "p99_us": 577.335629,
+   "ler": 2.7e-05,
+   "errors": 27,
+   "accept": 0.05133755639494742,
+   "epochs": 1000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 37.392304845413264,
+  "th_star": 52,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp450_cl_wc15__pcp_tc35_tl0_th52__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 151.54092964760162,
+   "gate_us": 107.840868709,
+   "feedback_us": 14.550605000767241,
+   "gap_decode_us": 29.14945593818354,
+   "p99_us": 555.7229319400001,
+   "ler": 3.5e-05,
+   "errors": 35,
+   "accept": 0.05134969858497176,
+   "epochs": 1000000,
+   "tier3_share": 0.03169560145157382
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.12637488684284037,
+  "tc_matched": {
+   "grid": {
+    "31": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc31__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 172.98385271009096,
+     "gate_us": 107.570741806,
+     "feedback_us": 14.51336010476851,
+     "gap_decode_us": 50.899750798196735,
+     "p99_us": 574.3856490000001,
+     "ler": 5.8e-05,
+     "errors": 58,
+     "accept": 0.05147829976030159,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 173.18543567327256,
+     "gate_us": 107.693355129,
+     "feedback_us": 14.530223626767954,
+     "gap_decode_us": 50.96185691636627,
+     "p99_us": 575.1466867900002,
+     "ler": 3.1e-05,
+     "errors": 31,
+     "accept": 0.05141999662993342,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    31,
+    33
+   ],
+   "q": 0.8742931426010985,
+   "tc_b": 32.748586285202194,
+   "baseline": {
+    "prep_us": 173.16009531246584,
+    "gate_us": 107.67794179349043,
+    "feedback_us": 14.528103766412727,
+    "gap_decode_us": 50.954049751425934,
+    "accept": 0.05142732573322852,
+    "tc": 32.748586285202194,
+    "ler": 3.0435208500495914e-05,
+    "errors": 15054,
+    "ler_source": "table"
+   },
+   "reduction": 0.12485073784380074,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 51,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp450_cl_wc15_s0.npz",
+   "shots": 1000000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "c7161dbab8583fe3",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 500000000,
+    "n_base": 494544223,
+    "E_base": 12131,
+    "ler_base": 2.452965667339319e-05,
+    "n_pcp": 494624507,
+    "E_pcp": 15054,
+    "ler_pcp": 3.0435208500495914e-05,
+    "grid": {
+     "29": {
+      "n": 496675537,
+      "E": 26475,
+      "ler": 5.3304417124936835e-05
+     },
+     "31": {
+      "n": 495948192,
+      "E": 23228,
+      "ler": 4.683553720869296e-05
+     },
+     "33": {
+      "n": 495313793,
+      "E": 13907,
+      "ler": 2.8077150680114415e-05
+     },
+     "35": {
+      "n": 494544223,
+      "E": 12131,
+      "ler": 2.452965667339319e-05
+     }
+    }
+   },
+   "cap": 117
+  },
+  "frequency_partial_hz": 42000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ },
+ "end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y": {
+  "circuit": "end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y",
+  "d1": 5,
+  "d2": 17,
+  "p": 0.001,
+  "frequency_hz": 21000000.0,
+  "partial_tag": "partial_qexp450_cl_wc15",
+  "tc": 35.0,
+  "baseline": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w16_csq14f29.json",
+   "prep_us": 203.81856314053758,
+   "gate_us": 107.795575618,
+   "feedback_us": 15.02455174880733,
+   "gap_decode_us": 80.99843577496912,
+   "p99_us": 611.4968179999994,
+   "ler": 2.4e-05,
+   "errors": 24,
+   "accept": 0.05137779578055742,
+   "epochs": 1000000,
+   "tier3_share": 0.0
+  },
+  "tolerance_sigma": 2.0,
+  "tolerance_errors": 33.797958971132715,
+  "th_star": 54,
+  "partial": {
+   "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp450_cl_wc15__pcp_tc35_tl0_th54__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+   "prep_us": 164.44107283746607,
+   "gate_us": 107.77224703,
+   "feedback_us": 15.02112034600832,
+   "gap_decode_us": 41.647705460805916,
+   "p99_us": 575.2189325199995,
+   "ler": 2.9e-05,
+   "errors": 29,
+   "accept": 0.05138925717856534,
+   "epochs": 1000000,
+   "tier3_share": 0.030946507894417687
+  },
+  "control_latency": "experiments/data/circuits/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json",
+  "th_from": "tables",
+  "reduction": 0.19319874351150157,
+  "tc_matched": {
+   "grid": {
+    "31": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc31__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 203.23295063885092,
+     "gate_us": 107.48556838,
+     "feedback_us": 14.980293456408365,
+     "gap_decode_us": 80.76708880365791,
+     "p99_us": 607.3231559999992,
+     "ler": 4.8e-05,
+     "errors": 48,
+     "accept": 0.05152605224185216,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    },
+    "33": {
+     "file": "experiments/result/runtime_estimation_fmax/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json",
+     "prep_us": 203.49375218345853,
+     "gate_us": 107.62104273,
+     "feedback_us": 14.999559920408352,
+     "gap_decode_us": 80.87314953427263,
+     "p99_us": 608.6071450799996,
+     "ler": 2.9e-05,
+     "errors": 29,
+     "accept": 0.0514614061582218,
+     "epochs": 1000000,
+     "tier3_share": 0.0
+    }
+   },
+   "bracket": [
+    31,
+    33
+   ],
+   "q": 0.8984672865639889,
+   "tc_b": 32.79693457312798,
+   "baseline": {
+    "prep_us": 203.46727229496622,
+    "gate_us": 107.60728765164352,
+    "feedback_us": 14.997603744040116,
+    "gap_decode_us": 80.8623809005043,
+    "accept": 0.0514679698505058,
+    "tc": 32.79693457312798,
+    "ler": 3.1842819797944676e-05,
+    "errors": 315,
+    "ler_source": "table"
+   },
+   "reduction": 0.19180578290214623,
+   "method": "per-preparation randomized threshold (t1 w.p. 1-q, t2 w.p. q): LER and time are both linear mixtures; q from held-out TABLE LERs, times from the estimator runs at t1, t2",
+   "note": ""
+  },
+  "th_previous": 47,
+  "table": {
+   "file": "out/gap_tables/end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp450_cl_wc15_s0.npz",
+   "shots": 20000000,
+   "split": "select on first half, evaluate on second",
+   "mask_sha": "2a0adae13e3a7abb",
+   "rel_tol": 0.25,
+   "eval_half": {
+    "shots": 10000000,
+    "n_base": 9890875,
+    "E_base": 258,
+    "ler_base": 2.608464872925803e-05,
+    "n_pcp": 9892340,
+    "E_pcp": 315,
+    "ler_pcp": 3.1842819797944676e-05,
+    "grid": {
+     "29": {
+      "n": 9933327,
+      "E": 550,
+      "ler": 5.5369162819264884e-05
+     },
+     "31": {
+      "n": 9918756,
+      "E": 497,
+      "ler": 5.0107090042339985e-05
+     },
+     "33": {
+      "n": 9906364,
+      "E": 295,
+      "ler": 2.9778837119249806e-05
+     },
+     "35": {
+      "n": 9890875,
+      "E": 258,
+      "ler": 2.608464872925803e-05
+     }
+    }
+   },
+   "cap": 117
+  },
+  "frequency_partial_hz": 41000000.0,
+  "clock_from": "experiments/result/mb_synthesis/results.json",
+  "ref_summary": "experiments/result/runtime_estimation/summary_csq14f29.json"
+ }
+}

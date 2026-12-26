@@ -1,0 +1,97 @@
+{
+  "config": {
+    "folder": "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y",
+    "partial": null,
+    "mask_only": null,
+    "decoder_key": "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y__complete",
+    "seed": 0,
+    "shots": 1000,
+    "acceptance": 0.53834,
+    "graph_stats": {
+      "skipped_components": 0,
+      "isolated_vertices": 20
+    },
+    "needed_rounds": {
+      "num_circuit_rounds": 8,
+      "first_needed_round": 0,
+      "last_needed_round": 7,
+      "rounds_saved_at_end": 0,
+      "obs_detector_excluded": true
+    },
+    "workers": 8,
+    "identity": {
+      "graph_hash": "55c1f42c3bdb50cf",
+      "num_layer_fusion": 11,
+      "measurement_cycle_ns": 1000,
+      "frequency_hz": 43000000.0,
+      "stim_version": "1.15.0",
+      "trace": {
+        "circuit_sha": "2f33ccfdfcdc5343",
+        "master_seed": 0,
+        "batch_size": 1000
+      },
+      "layer_schedule": [
+        0,
+        0,
+        821,
+        1617,
+        2574,
+        3506,
+        3506,
+        4438,
+        4438,
+        5370,
+        6302
+      ],
+      "offloading": true
+    },
+    "trace": {
+      "format_version": 1,
+      "master_seed": 0,
+      "batch_size": 1000,
+      "chunk_attempts": 1000000,
+      "stim_version": "1.15.0",
+      "circuit_sha": "2f33ccfdfcdc5343",
+      "num_detectors": 1084,
+      "num_observables": 1,
+      "layer_det_ranges": [],
+      "layer_meas_ranges": [],
+      "num_attempts": 31000000
+    }
+  },
+  "latency": {
+    "serial": {
+      "mean_us": 32.511053,
+      "p50_us": 27.581,
+      "p99_us": 87.40576999999999,
+      "max_us": 118.279,
+      "mean_cycles": 1397.9752789999998
+    },
+    "parallel": {
+      "mean_us": 22.418686,
+      "p50_us": 17.907,
+      "p99_us": 63.110669999999985,
+      "max_us": 73.419,
+      "mean_cycles": 964.003498
+    },
+    "on": {
+      "mean_us": 18.356358,
+      "p50_us": 14.256,
+      "p99_us": 57.33808999999999,
+      "max_us": 72.86,
+      "mean_cycles": 789.3233939999999
+    },
+    "off": {
+      "mean_us": 14.154695,
+      "p50_us": 9.837,
+      "p99_us": 59.43573999999998,
+      "max_us": 73.419,
+      "mean_cycles": 608.651885
+    }
+  },
+  "raw": {
+    "cache": "out/mb/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y__complete/latency_cache_s0_43MHz_realsched_offload.npz",
+    "rows_used": 1000,
+    "rows_available": 1000
+  }
+}

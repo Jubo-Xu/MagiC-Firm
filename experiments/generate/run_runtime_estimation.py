@@ -86,6 +86,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     lat.add_argument("--mb-shots", type=int, default=1000,
                      help="shots in the MB result JSON name (Mode A)")
     lat.add_argument("--mb-freq", type=float, default=43e6)
+    lat.add_argument("--mb-freq-partial", type=float, default=None,
+                     help="clock of the partial decoder (default: --mb-freq)")
     lat.add_argument("--decoder-ns", type=float, default=10_000.0)
     lat.add_argument("--partial-decoder-ns", type=float, default=500.0)
     tr = ap.add_argument_group("attempt source")
@@ -144,18 +146,19 @@ def build_estimator(args, cf, complete, partial, *, epoch: int,
         est.attach_trace(cf.trace_dir(args.out_root), cf.gap_circuit,
                          master_seed=args.trace_seed, start=start, step=step)
     mb = dict(seed=args.mb_seed, freq_hz=args.mb_freq)
+    mb_p = dict(mb, freq_hz=args.mb_freq_partial or args.mb_freq)
     if args.latency == "mb":
         load_mb_constants(
             est,
             complete_json=cf.mb_result_json(MB_RESULT_DIR, shots=args.mb_shots,
                                             complete=True, **mb),
-            partial_json=(cf.mb_result_json(MB_RESULT_DIR, shots=args.mb_shots, **mb)
+            partial_json=(cf.mb_result_json(MB_RESULT_DIR, shots=args.mb_shots, **mb_p)
                           if partial is not None else None))
     elif args.latency == "mb_trace":
         load_mb_latency_table(
             est,
             complete_cache=cf.mb_latency_cache(args.out_root, complete=True, **mb),
-            partial_cache=(cf.mb_latency_cache(args.out_root, **mb)
+            partial_cache=(cf.mb_latency_cache(args.out_root, **mb_p)
                            if partial is not None else None))
     if args.control_latency is not None:
         est.set_control_latency(json.loads(args.control_latency.read_text()))
@@ -225,7 +228,8 @@ def main() -> None:
     raw_path = args.out_root / "runtime_estimation" / cf.folder.name / f"{base}.npz"
     from gap_table import result_fingerprint
     inputs = result_fingerprint(cf.folder, args.partial, mb_shots=args.mb_shots, mb_seed=args.mb_seed,
-                                mb_freq_hz=args.mb_freq, control_latency=args.control_latency)
+                                mb_freq_hz=args.mb_freq, mb_freq_partial_hz=args.mb_freq_partial,
+                                control_latency=args.control_latency)
     est.statistics["config"] = {
         "folder": cf.folder.name, "partial": args.partial, "decoder_key": cf.decoder_key,
         "mask_sha": inputs["mask_sha"], "inputs": inputs,      # DEM/mask, MB characterization, control profile
@@ -240,7 +244,8 @@ def main() -> None:
                           round_gate_ns=est.layer_gate_times_ns.tolist(),
                           last_kept_layer=est.last_kept_layer),
         "latency": dict(source=args.latency, mb_seed=args.mb_seed, mb_shots=args.mb_shots,
-                        mb_freq_hz=args.mb_freq, decoder_ns=args.decoder_ns,
+                        mb_freq_hz=args.mb_freq, mb_freq_partial_hz=args.mb_freq_partial or args.mb_freq,
+                        decoder_ns=args.decoder_ns,
                         partial_decoder_ns=args.partial_decoder_ns),
         "attempts": dict(trace=args.trace, trace_seed=args.trace_seed,
                          trace_start=args.trace_start, attempts_simulated=est.attempt_count,

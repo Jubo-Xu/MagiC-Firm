@@ -30,6 +30,25 @@ tracked) or to the output directory (large, not tracked).
 | `collect_pymatching_latency.py` | Software decode latency of the three decoding setups | `result/mask_ablation/pymatching/` |
 | `collect_mask_size_table.py` | The mask-size table the sensitivity figure reads | `result/mask_ablation/mask_size_table.csv` |
 
+## Decoder synthesis and post-route clocks
+
+An extension of the estimation: every micro-blossom decoder is synthesized and
+placed on an FPGA, and the operating points are re-estimated with each decoder
+at its own measured clock instead of one assumed clock per escape distance.
+`reproduce.py` does not run these; the paper's numbers rest on the assumed clocks.
+
+| Script | Does | Reads | Writes |
+|---|---|---|---|
+| `gen_mb_synth.py` | Vivado bundles for the complete and the chosen partial decoder of every circuit at one p, with the hardware settings of the characterization | estimation summary, `<out>/mb/<key>/graph.json`, toolchain container | `<out>/mb_synth/bundles/`, run with `hardware/synth/run_synth.sh` |
+| `collect_mb_synth.py` | Resources, SLL crossings and Fmax per design, complete next to contracted | bundle reports | `result/mb_synthesis/{designs.csv,table.md,results.json}` |
+| `run_fmax_estimation.py` | The reference summary's estimator runs again, each decoder at floor(Fmax) of its synthesis | reference summary, `result/mb_synthesis/results.json`, characterizations at those clocks | `result/runtime_estimation_fmax/` |
+
+The bundles target `xcvp1902-vsva6865-2MP-e-S` (Vivado 2024.2); `--part` changes
+the device. Two estimator options exist for this flow: `run_mb_characterization.py
+--offloading` characterizes a decoder with micro-blossom's hardware pre-matching
+(separate result file, suffix `_offload`), and `run_runtime_estimation.py
+--mb-freq-partial` gives the partial decoder its own clock.
+
 ## Conventions
 
 - A circuit folder is `data/circuits/end2end_d1=<d1>_d2=<d2>_r1=<r1>_r2=0_p=<p>_inj=<inj>_b=Y/`.

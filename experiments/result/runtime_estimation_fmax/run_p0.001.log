@@ -1,0 +1,21 @@
+[11-30 13:37:29] === end2end_d1=3_d2=11_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 51 MHz, partial 60 MHz
+[11-30 13:37:30]   partial 17.98 us vs tc-matched complete 20.58 us: 12.6% (was 6.6%)
+[11-30 13:37:30] === end2end_d1=3_d2=13_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 48 MHz, partial 58 MHz
+[11-30 13:40:27]   partial 19.92 us vs tc-matched complete 24.95 us: 20.2% (was 13.3%)
+[11-30 13:40:27] === end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 42 MHz, partial 59 MHz
+[11-30 13:44:08]   partial 22.48 us vs tc-matched complete 32.21 us: 30.2% (was 22.9%)
+[11-30 13:44:08] === end2end_d1=3_d2=17_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 38 MHz, partial 56 MHz
+[11-30 13:48:25]   partial 24.00 us vs tc-matched complete 40.63 us: 40.9% (was 31.1%)
+[11-30 13:48:25] === end2end_d1=3_d2=19_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 32 MHz, partial 53 MHz
+[11-30 13:53:42]   partial 28.40 us vs tc-matched complete 55.56 us: 48.9% (was 36.1%)
+[11-30 13:53:42] === end2end_d1=3_d2=21_r1=3_r2=0_p=0.001_inj=unitary_b=Y  complete 27 MHz, partial 58 MHz
+[11-30 13:59:50]   partial 35.88 us vs tc-matched complete 75.12 us: 52.2% (was 39.3%)
+[11-30 13:59:50] === end2end_d1=5_d2=11_r1=5_r2=0_p=0.001_inj=unitary_b=Y  complete 37 MHz, partial 45 MHz
+[11-30 14:02:38]   partial 135.88 us vs tc-matched complete 140.46 us: 3.3% (was 1.0%)
+[11-30 14:02:38] === end2end_d1=5_d2=13_r1=5_r2=0_p=0.001_inj=unitary_b=Y  complete 34 MHz, partial 47 MHz
+[11-30 14:05:55]   partial 141.67 us vs tc-matched complete 149.52 us: 5.3% (was 2.2%)
+[11-30 14:05:55] === end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y  complete 26 MHz, partial 42 MHz
+[11-30 14:09:56]   partial 151.54 us vs tc-matched complete 173.16 us: 12.5% (was 4.9%)
+[11-30 14:09:56] === end2end_d1=5_d2=17_r1=5_r2=0_p=0.001_inj=unitary_b=Y  complete 21 MHz, partial 41 MHz
+[11-30 14:14:52]   partial 164.44 us vs tc-matched complete 203.47 us: 19.2% (was 7.5%)
+[11-30 14:14:52] FMAX ESTIMATION DONE

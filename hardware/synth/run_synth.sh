@@ -61,6 +61,7 @@ case "$MODE" in
   remote)
     HOST="${VIVADO_HOST:?set VIVADO_HOST for remote mode}"
     REMOTE="${VIVADO_REMOTE_DIR:?set VIVADO_REMOTE_DIR for remote mode}"
+    ssh "$HOST" mkdir -p "$REMOTE"
     for n in "${NAMES[@]}"; do
         rsync -a --exclude runs "$ROOT/$n/" "$HOST:$REMOTE/$n/"
     done

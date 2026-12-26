@@ -272,7 +272,8 @@ def run_benchmark_decoding(key: str, defects_file: pathlib.Path, *,
                            max_round: int = 0,
                            root: pathlib.Path = MB_ROOT,
                            keep_run: bool = False,
-                           quiet: bool = False) -> tuple[str, pathlib.Path]:
+                           quiet: bool = False,
+                           offloading: bool = False) -> tuple[str, pathlib.Path]:
     """Run the embedded 'benchmark_decoding' latency benchmark for decoder
     <key> on a prepared defects file. Unlike run_simulator, this main bakes
     the defects and its parameters into the binary at COMPILE time
@@ -302,6 +303,8 @@ def run_benchmark_decoding(key: str, defects_file: pathlib.Path, *,
         "MICRO_BLOSSOM_FREQUENCY": f"{frequency_hz:g}",
         "MAX_ROUND": str(max_round),
     }
+    if offloading:
+        env["SUPPORT_OFFLOADING"] = "1"     # hardware pre-matching (Micro Blossom offloading)
     if use_layer_fusion:
         env["USE_LAYER_FUSION"] = "1"
     if layer_schedule_ns is not None:
@@ -327,6 +330,32 @@ def run_benchmark_decoding(key: str, defects_file: pathlib.Path, *,
     if not keep_run:
         shutil.rmtree(run_dir)
     return stdout, run_dir
+
+
+# Hardware settings of the latency characterization: the simulator's defaults (64-bit AXI-Lite,
+# one clock) plus the flags run_benchmark_decoding sets. Every other generator option already
+# equals the simulator's default (hard-coded weights, no offloading, no injected registers).
+MB_HW_FLAGS = ("--bus-type AxiLite4 --clock-divide-by 1 "
+               "--support-layer-fusion --support-load-stall-emulator")
+
+
+def generate_verilog(key: str, dest: pathlib.Path, *, root: pathlib.Path = MB_ROOT) -> pathlib.Path:
+    """Write decoder <key>'s Verilog (MicroBlossomBus.v and its .bin memory image) into dest,
+    which must be under the container mount. Skipped when dest already holds it for the same
+    graph.hash. Returns the path of MicroBlossomBus.v."""
+    d = decoder_dir(key)
+    graph_hash = (d / "graph.hash").read_text()
+    top, stamp = dest / "MicroBlossomBus.v", dest / "graph.hash"
+    if top.exists() and stamp.exists() and stamp.read_text() == graph_hash:
+        return top
+    dest.mkdir(parents=True, exist_ok=True)
+    ensure_ready(root=root)
+    with _sim_lock(root):   # sbt compiles into the checkout's target/
+        _exec(f'sbt "runMain microblossom.MicroBlossomBusGenerator --graph {d / "graph.json"} '
+              f'--output-dir {dest} {MB_HW_FLAGS}"', cwd=root)
+    _exec(f"chown -R {os.getuid()}:{os.getgid()} {dest}", cwd=root)
+    stamp.write_text(graph_hash)
+    return top
 
 
 _BENCH_LINE = re.compile(r"^\[(\d+)\] time: ([0-9.]+)us, counter: (\d+), wall: ([0-9.]+)us")

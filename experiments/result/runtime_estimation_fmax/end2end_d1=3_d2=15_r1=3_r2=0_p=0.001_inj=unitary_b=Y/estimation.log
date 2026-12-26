@@ -1,0 +1,108 @@
+
+$ experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y --mode single --tc 35.0 --epochs 10000000 --latency mb --trace --workers 32 --control-latency experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json --mb-freq 4.2e+07 --mb-freq-partial 5.9e+07 --result-dir /homes/jx1820/Documents/quantum_research/MagiC-Firm/experiments/result/runtime_estimation_fmax
+folder: end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y  variant: complete  (1027 dets, 26 postselected)
+samplers compiled, DEMs verified against folder (0s)
+stages: ['r0 cultivate', 'r1 cultivate', 'r2 cultivate', 'r3 escape', 'r4 escape', 'r5 escape', 'r6 escape', 'r7 escape', '[wait for gap]', 'ready']
+round gate ns: [1559, 821, 796, 957, 932, 932, 932, 932] (total 7861)
+attempt source: trace:2f33ccfdfcdc5343:s0   latency source: mb_constant
+running 32 workers, epochs per worker 312500..312500
+simulated 20245335 attempts for 10000000 accepted shots (121s)
+saved experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e10000000_w32_csq14f29.json (22,611 bytes)
+=== Runtime Statistics ===
+  epoch (= accepted shots)      : 10000000
+  total attempts                : 20245335
+
+  Average execution time per epoch (records_until_success at 'ready'):
+    total       : 32507.5 ns
+    gate        : 11586.4 ns
+    feedback    : 1246.3 ns
+    gap_decode  : 19674.9 ns
+
+  Decision-ready time   : mean=32507.5 ns, median=28694.3, p95=57745.8, p99=76154.0, max=216562.9
+  Prediction-ready time : mean=32507.5 ns, median=28694.3, p95=57745.8, p99=76154.0, max=216562.9
+
+  Accept rate : 10000000/20245335 = 0.493941
+  Reject rate : 10245335/20245335 = 0.506059
+
+  Logical error rate (LER) : 0.000061
+
+$ experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y --partial partial_qexp250_cl_wc15 --mode pcp --tc 35.0 --tl 0 --th 43 --epochs 1000000 --latency mb --trace --workers 32 --control-latency experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json --mb-freq 4.2e+07 --mb-freq-partial 5.9e+07 --result-dir /homes/jx1820/Documents/quantum_research/MagiC-Firm/experiments/result/runtime_estimation_fmax
+folder: end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y  variant: partial_qexp250_cl_wc15  (1027 dets, 26 postselected, mask 336)
+samplers compiled, DEMs verified against folder (1s)
+stages: ['r0 cultivate', 'r1 cultivate', 'r2 cultivate', 'r3 escape', 'r4 escape', 'r5 escape', 'r6 escape', 'r7 escape', '[wait for gap]', 'ready']
+round gate ns: [1559, 821, 796, 957, 932, 932, 932, 932] (total 7861)
+attempt source: trace:2f33ccfdfcdc5343:s0   latency source: mb_constant
+running 32 workers, epochs per worker 31250..31250
+simulated 2024470 attempts for 1000000 accepted shots (17s)
+saved experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/partial_qexp250_cl_wc15__pcp_tc35_tl0_th43__lat-mb_trace-s0_e1000000_w32_csq14f29.json (23,588 bytes)
+=== Runtime Statistics ===
+  epoch (= accepted shots)      : 1000000
+  total attempts                : 2024470
+
+  Average execution time per epoch (records_until_success at 'ready'):
+    total       : 22481.1 ns
+    gate        : 11584.6 ns
+    feedback    : 1246.2 ns
+    gap_decode  : 9650.2 ns
+
+  Decision-ready time   : mean=22481.1 ns, median=17460.0, p95=47443.5, p99=68046.2, max=202754.5
+  Prediction-ready time : mean=32496.2 ns, median=28694.3, p95=57745.8, p99=76043.0, max=216562.9
+
+  Accept rate : 1000000/2024470 = 0.493956
+  Reject rate : 1024470/2024470 = 0.506044
+
+  Logical error rate (LER) : 0.000079
+
+$ experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y --mode single --tc 33 --epochs 1000000 --latency mb --trace --workers 32 --control-latency experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json --mb-freq 4.2e+07 --mb-freq-partial 5.9e+07 --result-dir /homes/jx1820/Documents/quantum_research/MagiC-Firm/experiments/result/runtime_estimation_fmax
+folder: end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y  variant: complete  (1027 dets, 26 postselected)
+samplers compiled, DEMs verified against folder (1s)
+stages: ['r0 cultivate', 'r1 cultivate', 'r2 cultivate', 'r3 escape', 'r4 escape', 'r5 escape', 'r6 escape', 'r7 escape', '[wait for gap]', 'ready']
+round gate ns: [1559, 821, 796, 957, 932, 932, 932, 932] (total 7861)
+attempt source: trace:2f33ccfdfcdc5343:s0   latency source: mb_constant
+running 32 workers, epochs per worker 31250..31250
+simulated 1996169 attempts for 1000000 accepted shots (14s)
+saved experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc33__lat-mb_trace-s0_e1000000_w32_csq14f29.json (22,405 bytes)
+=== Runtime Statistics ===
+  epoch (= accepted shots)      : 1000000
+  total attempts                : 1996169
+
+  Average execution time per epoch (records_until_success at 'ready'):
+    total       : 32040.1 ns
+    gate        : 11423.2 ns
+    feedback    : 1223.8 ns
+    gap_decode  : 19393.1 ns
+
+  Decision-ready time   : mean=32040.1 ns, median=26337.9, p95=55389.4, p99=71827.0, max=216562.9
+  Prediction-ready time : mean=32040.1 ns, median=26337.9, p95=55389.4, p99=71827.0, max=216562.9
+
+  Accept rate : 1000000/1996169 = 0.500960
+  Reject rate : 996169/1996169 = 0.499040
+
+  Logical error rate (LER) : 0.000085
+
+$ experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y --mode single --tc 35 --epochs 1000000 --latency mb --trace --workers 32 --control-latency experiments/data/circuits/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/control_system/latency_q14_f29.json --mb-freq 4.2e+07 --mb-freq-partial 5.9e+07 --result-dir /homes/jx1820/Documents/quantum_research/MagiC-Firm/experiments/result/runtime_estimation_fmax
+folder: end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y  variant: complete  (1027 dets, 26 postselected)
+samplers compiled, DEMs verified against folder (0s)
+stages: ['r0 cultivate', 'r1 cultivate', 'r2 cultivate', 'r3 escape', 'r4 escape', 'r5 escape', 'r6 escape', 'r7 escape', '[wait for gap]', 'ready']
+round gate ns: [1559, 821, 796, 957, 932, 932, 932, 932] (total 7861)
+attempt source: trace:2f33ccfdfcdc5343:s0   latency source: mb_constant
+running 32 workers, epochs per worker 31250..31250
+simulated 2025362 attempts for 1000000 accepted shots (16s)
+saved experiments/result/runtime_estimation_fmax/end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y/complete__single_tc35__lat-mb_trace-s0_e1000000_w32_csq14f29.json (22,597 bytes)
+=== Runtime Statistics ===
+  epoch (= accepted shots)      : 1000000
+  total attempts                : 2025362
+
+  Average execution time per epoch (records_until_success at 'ready'):
+    total       : 32511.0 ns
+    gate        : 11589.8 ns
+    feedback    : 1246.9 ns
+    gap_decode  : 19674.2 ns
+
+  Decision-ready time   : mean=32511.0 ns, median=28694.3, p95=57745.8, p99=76265.0, max=216562.9
+  Prediction-ready time : mean=32511.0 ns, median=28694.3, p95=57745.8, p99=76265.0, max=216562.9
+
+  Accept rate : 1000000/2025362 = 0.493739
+  Reject rate : 1025362/2025362 = 0.506261
+
+  Logical error rate (LER) : 0.000062

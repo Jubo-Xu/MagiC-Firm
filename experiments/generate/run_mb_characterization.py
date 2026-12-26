@@ -225,6 +225,9 @@ def main() -> None:
     ap.add_argument("--shard-retries", type=int, default=2,
                     help="re-launch a shard whose simulator host died before starting "
                          "(OpenJDK-11 GC segfault during elaboration) up to N times (default 2)")
+    ap.add_argument("--offloading", action="store_true",
+                    help="enable Micro Blossom's hardware pre-matching (offloading units). Exact MWPM, "
+                         "latency only. Separate cache and result file (suffix _offload).")
     ap.add_argument("--prune-workers", action="store_true",
                     help="Delete the persistent worker checkout pool "
                          "(micro-blossom-workers/, ~3GB/worker) after a "
@@ -293,6 +296,9 @@ def main() -> None:
                                  "mask_sha": hashlib.sha256(np.packbits(cfg["mask"]).tobytes()).hexdigest()[:16]}
     d = mb_toolchain.decoder_dir(cfg["key"])
     sched_suffix = ("" if args.schedule == "uniform" else "_realsched") + mask_suffix
+    if args.offloading:
+        identity["offloading"] = True
+        sched_suffix += "_offload"
     cache, cached = open_latency_cache(d, args.seed, ftag, identity,
                                        suffix=sched_suffix)
     n_cached = len(cached["on_us"]) if cached else 0
@@ -338,7 +344,7 @@ def main() -> None:
                         cfg["key"], defects, num_layer_fusion=num_layer_fusion,
                         measurement_cycle_ns=args.measurement_cycle_ns,
                         frequency_hz=args.frequency, layer_schedule_ns=offsets,
-                        root=root, keep_run=args.keep_run)
+                        root=root, keep_run=args.keep_run, offloading=args.offloading)
                     break
                 except mb_toolchain.ToolchainError as e:
                     if attempt > args.shard_retries:
