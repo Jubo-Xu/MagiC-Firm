@@ -1535,8 +1535,8 @@
     "mask_sha": "cffd887b7919b8dc",
     "inputs": {
       "mask_sha": "cffd887b7919b8dc",
-      "mb_complete_sha": "19a4941c070b9dc2",
-      "mb_partial_sha": "5ad61caec173b651",
+      "mb_complete_sha": "5d4eba750d76025f",
+      "mb_partial_sha": "8eb94bc4c2eeb094",
       "control_latency_sha": "0b5f1e9a21becf5c"
     },
     "circuit_file": "end2end_d1=5_d2=11_r1=5_r2=0_p=0.0015_inj=unitary_b=Y.stim",

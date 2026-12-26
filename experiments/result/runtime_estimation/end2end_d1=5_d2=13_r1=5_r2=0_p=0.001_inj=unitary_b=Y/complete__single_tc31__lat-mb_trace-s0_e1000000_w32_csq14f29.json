@@ -1503,7 +1503,7 @@
     "mask_sha": "b8f60e14ce21e254",
     "inputs": {
       "mask_sha": "b8f60e14ce21e254",
-      "mb_complete_sha": "ffe109c3675e2e44",
+      "mb_complete_sha": "785c6c3b86ae3676",
       "mb_partial_sha": null,
       "control_latency_sha": "231b2e23484214c1"
     },

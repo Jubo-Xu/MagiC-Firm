@@ -1123,7 +1123,7 @@
   "fingerprint_source": "audit_results.py: mtime audit (written after DEM, mask, MB characterization, control profile)",
   "inputs": {
    "mask_sha": "1f2b798121a72a0d",
-   "mb_complete_sha": "281869fe50262dc2",
+   "mb_complete_sha": "066ce04c4e2c97ed",
    "mb_partial_sha": null,
    "control_latency_sha": "77eec5a19bcc8e4b"
   }

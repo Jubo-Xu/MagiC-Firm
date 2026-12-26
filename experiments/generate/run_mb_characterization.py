@@ -402,7 +402,8 @@ def main() -> None:
         },
         "latency": {"serial": stats_of(serial_us), "parallel": stats_of(parallel_us),
                     "on": stats_of(on_us), "off": stats_of(off_us)},
-        "raw": {"cache": str(cache), "rows_used": int(args.shots),
+        "raw": {"cache": str(pathlib.Path("out") / cache.relative_to(paths.OUT)) if cache.is_relative_to(paths.OUT) else paths.rel(cache),
+                "rows_used": int(args.shots),
                 "rows_available": int(len(merged["on_us"]))},
     }
     out_json = (paths.RESULT / "mb_characterization"
