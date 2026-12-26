@@ -39,7 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from compiler import Compiler
 from config import CompilerConfig
-from gen_and_test_configs import _collapse_int_arrays, tighten
+from gen_and_test_configs import _collapse_int_arrays, tighten, tighten_raw
 from parser import DetectorConstructionScanner
 
 PY = sys.executable
@@ -90,15 +90,6 @@ def build_tree(coords, q, fanout, kern, postselect):
             b.pop("raw_out", None)
     return {"name": f"tree_q{q}_f{fanout}", "version": 1, "hardware": {"layers": layers},
             "postselect": sorted(postselect)}
-
-
-def tighten_raw(cfg, comp):
-    """Size raw_out to the compiled forwarding need (+1 headroom, min 1)."""
-    for layer in cfg["hardware"]["layers"]:
-        for b in layer["boards"]:
-            if "raw_out" in b:
-                need = len(comp.pl.forward_normal[b["board_id"]]) + len(comp.pl.forward_obs[b["board_id"]])
-                b["raw_out"] = need + 1
 
 
 def link_table(manifest, cfg):

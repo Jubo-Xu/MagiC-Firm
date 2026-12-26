@@ -34,8 +34,8 @@ module StimReadout #(
     parameter int M      = 3,          // measurement width (board ports)
     parameter int SHOTS  = 2,          // recorded shots
     parameter int DEPTH  = 3,          // rows per shot (N, or N+1 with copy-last)
-    parameter     MEAS_FILE  = "",     // sim_readout_meas .mem
-    parameter     VALID_FILE = "",     // sim_readout_valid .mem
+    parameter string MEAS_FILE  = "",  // sim_readout_meas .mem
+    parameter string VALID_FILE = "",  // sim_readout_valid .mem
     parameter bit INIT_HEX   = 1'b0,   // 0 = $readmemb, 1 = $readmemh
     // ---- derived (do not override) ----
     parameter int IDX_W  = (DEPTH <= 1) ? 1 : $clog2(DEPTH),        // round-index width (= mmio_out_data)

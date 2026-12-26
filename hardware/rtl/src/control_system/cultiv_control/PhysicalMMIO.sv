@@ -61,8 +61,8 @@ module PhysicalMMIO #(
     parameter int DATA_W      = 8,     // command word width
     parameter int WT_W        = 8,     // width of the instruction's wt field
     parameter int PAYLOAD_W   = 8,     // reserved ev_payload width
-    parameter     INSTR_FILE  = "",    // .mem for the instruction regfile
-    parameter     CW_FILE     = "",    // .mem for the command-word memory
+    parameter string INSTR_FILE = "",  // .mem for the instruction regfile
+    parameter string CW_FILE    = "",  // .mem for the command-word memory
     parameter bit INIT_HEX    = 1'b0,  // 0 = $readmemb, 1 = $readmemh (both memories)
 
     // derived — keeping these in one place stops the compiler's packing and the

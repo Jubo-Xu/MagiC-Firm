@@ -5,7 +5,8 @@
 #   bash run_tests.sh
 #
 # Runs every pytest file under test_python/ in the conda environment named
-# below (conda must be on the PATH). Exit code: 0 if all pass, 1 if any fail.
+# below when conda and that environment exist, else with the python on the
+# PATH (pip install). Exit code: 0 if all pass, 1 if any fail.
 
 set -euo pipefail
 
@@ -16,7 +17,11 @@ CONDA_ENV="${CONDA_ENV:-magicfirm}"      # override: CONDA_ENV=<name> bash run_t
 # cultiv lives in magic_state_cultivation/upstream/src — add to PYTHONPATH so tests
 # that import it work without a pip install.
 CULTIV_SRC="$REPO_ROOT/magic_state_cultivation/upstream/src"
-PYTHON="conda run -n $CONDA_ENV env PYTHONPATH=${CULTIV_SRC}:${ALGORITHMS_DIR}:${PYTHONPATH:-} python"
+if command -v conda >/dev/null && conda env list 2>/dev/null | grep -q "^$CONDA_ENV "; then
+    PYTHON="conda run -n $CONDA_ENV env PYTHONPATH=${CULTIV_SRC}:${ALGORITHMS_DIR}:${PYTHONPATH:-} python"
+else
+    PYTHON="env PYTHONPATH=${CULTIV_SRC}:${ALGORITHMS_DIR}:${PYTHONPATH:-} python"
+fi
 
 PASS=0
 FAIL=0

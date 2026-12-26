@@ -30,6 +30,7 @@
 # run magic_state_cultivation/apply_patches.sh.
 
 set -euo pipefail
+USER="${USER:-$(id -un)}"           # unset in some containers
 
 if [ $# -gt 1 ]; then
     echo "usage: $0 [<local-data-dir>]   e.g. $0 /data/\$USER   (no argument: keep everything in the repo)" >&2

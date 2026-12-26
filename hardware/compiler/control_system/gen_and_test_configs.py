@@ -126,6 +126,15 @@ def tighten(cfg_dict, comp):
     cfg_dict["name"] += "_sized"
 
 
+def tighten_raw(cfg, comp):
+    """Size raw_out to the compiled forwarding need (+1 headroom, min 1)."""
+    for layer in cfg["hardware"]["layers"]:
+        for b in layer["boards"]:
+            if "raw_out" in b:
+                need = len(comp.pl.forward_normal[b["board_id"]]) + len(comp.pl.forward_obs[b["board_id"]])
+                b["raw_out"] = need + 1
+
+
 def configs_for(coords, postselect):
     return {
         "mono":   make_config("mono",   [_qubits(coords)], postselect=postselect),
@@ -149,7 +158,7 @@ if __name__ == "__main__":
         postselect = _load_postselect(cname)
         for shape, gen_dict in configs_for(coords, postselect).items():
             comp1 = Compiler(CompilerConfig(gen_dict), s)          # pass 1: generous
-            tighten(gen_dict, comp1)                               # size kernels to need
+            tighten(gen_dict, comp1); tighten_raw(gen_dict, comp1)  # size kernels and raw_out to need
             fn = f"{DATA}/config_{cname}_{shape}.json"
             with open(fn, "w") as f:
                 f.write(_collapse_int_arrays(json.dumps(gen_dict, indent=2)))  # readable, sized

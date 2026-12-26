@@ -31,7 +31,7 @@ module RegFileROM #(
     parameter int DEPTH     = 4,
     parameter int WIDTH     = 8,
     parameter int ADDR_W    = (DEPTH <= 1) ? 1 : $clog2(DEPTH),
-    parameter     INIT_FILE = "",             // "" = leave zero-initialised
+    parameter string INIT_FILE = "",          // "" = leave zero-initialised
     parameter bit INIT_HEX  = 1'b0,           // 0 = $readmemb, 1 = $readmemh
     parameter     RAM_STYLE = "distributed"   // Vivado ram_style: distributed / registers / block / auto
 ) (
