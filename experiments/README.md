@@ -6,7 +6,7 @@ read, and one entry point that chains them.
 
 ```
 experiments/
-├── reproduce.py     entry point: figures | quick | full
+├── reproduce.py     entry point: figures | quick | representative | full
 ├── generate/        scripts that produce data (campaigns, tables, ablations)
 ├── figures/         one script per paper figure or table; extra/ holds diagnostics
 ├── tools/           maintenance scripts and the mask viewer notebook

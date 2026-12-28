@@ -68,9 +68,9 @@ docker build -t micro-blossom micro-blossom/
 
 The scripts start and reuse a container named in `.magicfirm.env`; there is
 no container to manage by hand. Without Docker, `reproduce.py figures` and
-`quick` still work from the stored characterizations, and `full` skips the
-characterization commands. Everything else runs with the Python environment
-alone.
+`quick` still work from the stored characterizations, `representative` does
+with `--stored-decoder`, and `full` skips the characterization commands.
+Everything else runs with the Python environment alone.
 
 ## Artifact evaluation
 
