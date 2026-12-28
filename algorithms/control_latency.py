@@ -124,7 +124,9 @@ def main():
     for s, t in sorted(p["ps_feedback_ns"].items()):
         print(f"  ps_feedback_ns[stage {s} @ board {p['stage_boards'][str(s)]}] {t:7.1f}")
     if a.save:
-        out = folder / "control_system" / f"latency_{p['tag']}.json"
+        # the campaign's file name for the default link; parameter variants keep the full tag
+        default_link = p["tag"] == f"q{a.q}f{a.fanout}"
+        out = folder / "control_system" / (f"latency_q{a.q}_f{a.fanout}.json" if default_link else f"latency_{p['tag']}.json")
         out.write_text(json.dumps(p, indent=1))
         print(f"  saved {out}")
 
