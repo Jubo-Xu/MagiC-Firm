@@ -80,7 +80,7 @@ reproduce/quick/
 
 ```bash
 python experiments/reproduce.py representative --workers 8                     # the flagship, about 1.5 hours
-python experiments/reproduce.py representative --stored-decoder --seed 0       # the paper's exact numbers, no container
+python experiments/reproduce.py representative --stored-decoder --seed 0       # the paper's configuration with its stored decoder, no container
 python experiments/reproduce.py representative --d1 3 --d2 13 --p 0.001        # another configuration of the grid
 ```
 
@@ -126,7 +126,7 @@ Two switches:
   shots the paper used. Together with `--stored-decoder`, every quantity
   derived from the table (t_h*, the LERs, t_c,b and q) then matches the
   paper's exactly, and the preparation times agree to about 0.1% (they are
-  estimated from 200k accepted shots, the paper's from 10M); this is the way
+  estimated from 200k accepted shots, the paper's from 1M to 10M); this is the way
   to check the stored results. Any other seed draws an independent sample. The detector scores are not seeded,
   so a rebuilt mask differs from the paper's by a few tens of detectors at
   its boundary; the run prints how many.

@@ -508,7 +508,8 @@ def run_representative(args) -> int:
         m = dict(zip(mode_args[::2], mode_args[1::2]))
         thr = "".join(f"_{k}{m['--' + k]:g}" for k in ("tc", "tl", "th") if "--" + k in m)
         base = f"{variant}__{m['--mode']}{thr}__lat-mb_trace-s{S}_e{E}"
-        # exact epochs; any worker count (the partition changes only the shot order); optional _cs tag
+        # exact epochs; any worker count (each worker runs its share of the epochs on its own trace
+        # partition, so the attempt set differs but the result is statistically equivalent); optional _cs tag
         found = lambda: sorted(p for p in (est_dir / name).glob(f"{base}*.json")
                                if re.fullmatch(r"(_w\d+)?(_cs\w+)?", p.name[len(base):-5]))
         stage(what, lambda: bool(found()),
