@@ -64,8 +64,17 @@ detectors, builds the mask with closure and the contracted DEM, runs the
 estimator for complete-only and two-stage gating, samples a 1M-shot gap
 table, and prints a summary with the preparation-time reduction. Decoder
 latencies are taken from the stored micro-blossom characterization of this
-circuit, so no container is needed. Everything is written under
-`<output dir>/reproduce/quick/`.
+circuit, so no container is needed. It writes:
+
+```
+reproduce/quick/
+├── circuits/<circuit>/     circuit, gap circuit, DEMs, detector scores, partial_<tag>/ (mask, contracted DEM)
+├── estimation/<circuit>/   the two estimator results (complete-only, two-stage)
+├── gap_tables/<circuit>/   the 1M-shot gap table
+├── traces/<circuit>/       the attempt trace the estimator replays
+├── logs/                   one log per step
+└── summary.json            the printed summary: latencies, prep times, LERs, reduction
+```
 
 ### 3. Recompute one of the paper's configurations
 
@@ -92,10 +101,20 @@ p = 1e-3`; `--d1 --d2 --p` select another one. The run does, in order:
    `--epochs` changes this).
 
 Nothing stored is reused. At the end it prints each quantity next to the
-paper's value and writes
-`<output dir>/reproduce/representative/<circuit>/summary.json`. Step 3 needs
-the micro-blossom container; after the gap table it is the longest step
-(about 20 minutes for the flagship with 8 workers).
+paper's value. Step 3 needs the micro-blossom container; after the gap table
+it is the longest step (about 20 minutes for the flagship with 8 workers).
+It writes:
+
+```
+reproduce/representative/<circuit>[_stored-decoder]/
+├── circuits/<circuit>/     circuit, DEMs, detector scores, partial_<tag>/, control_system/ (board tree, latency profile)
+├── mb_characterization/    the measured decoder latencies (not with --stored-decoder)
+├── estimation/<circuit>/   the estimator results at t_h* and at the two bracketing complete thresholds
+├── gap_tables/<circuit>/   the gap table
+├── traces/<circuit>/       the attempt trace
+├── logs/                   one log per step
+└── summary.json            every printed quantity with the paper's value beside it
+```
 
 Two switches:
 
@@ -138,8 +157,20 @@ python experiments/reproduce.py full --stage masks  # one stage
 | `ablation` | Gap-shift maps (Fig. 2a), mask-construction strategies (Table 3), the mask-size sweep (Fig. 6), the contraction ablation with PyMatching and micro-blossom (Fig. 7), control-parameter sensitivity | `result/gap_sensitivity/`, `result/mask_ablation/`, `result/mb_characterization/`, `result/runtime_estimation/control_sensitivity.*` |
 | `figures` | Every figure and table of section 1 | `result/figures/` |
 
-Everything is written under `<output dir>/reproduce/full/`, which holds its
-own `circuits/` and `result/` in the layout of `experiments/`. A stage skips
+The workspace mirrors the layout of `experiments/`:
+
+```
+reproduce/full/
+├── circuits/<circuit>/     as data/circuits/: circuit, DEMs, detector scores, masks, control_system/
+├── result/                 as result/: mask_campaign/, mb_characterization/, runtime_estimation/, gap_sensitivity/,
+│                           mask_ablation/, figures/; synthesis/ and mb_synthesis/ are copied in
+├── gap_tables/<circuit>/   the gap tables
+├── traces/<circuit>/       the attempt traces
+├── mb/                     micro-blossom working files and latency caches
+└── logs/                   one log per stage
+```
+
+A stage skips
 any output that is already in the workspace, so an interrupted run resumes
 where it stopped; running a single `--stage` requires the outputs of the
 earlier stages to be there. The run needs about 70 GB under the output
