@@ -58,11 +58,13 @@ Figures 1, 3 and 5 are drawings and are not generated.
 python experiments/reproduce.py quick --workers 8   # a few minutes with 8 workers
 ```
 
-Circuit `d_cultiv = 3, d_escape = 11, p = 1e-3`: circuit folder, detector
-scores, mask with closure and contracted DEM, complete-only and two-stage
-estimation, a 1M-shot gap table, and a printed summary with the
-preparation-time reduction. Decoder latencies come from the stored
-micro-blossom characterization of this circuit. Everything is written under
+Runs the whole method on the smallest circuit of the grid, `d_cultiv = 3,
+d_escape = 11, p = 1e-3`. It generates the circuit folder, scores the
+detectors, builds the mask with closure and the contracted DEM, runs the
+estimator for complete-only and two-stage gating, samples a 1M-shot gap
+table, and prints a summary with the preparation-time reduction. Decoder
+latencies are taken from the stored micro-blossom characterization of this
+circuit, so no container is needed. Everything is written under
 `<output dir>/reproduce/quick/`.
 
 ### 3. Recompute one of the paper's configurations
@@ -73,42 +75,48 @@ python experiments/reproduce.py representative --stored-decoder --seed 0       #
 python experiments/reproduce.py representative --d1 3 --d2 13 --p 0.001        # another configuration of the grid
 ```
 
-One configuration of the paper's grid (default the flagship, `d_cultiv = 3,
-d_escape = 15, p = 1e-3`) with the paper's settings for it: the circuit, the
-detector scores (2M shots), the mask and contracted DEM, the complete and the
-partial decoder characterized on micro-blossom (1000 shots each, the paper's
-clock), the board tree and its control-latency profile, the gap table (the
-paper's size, 100M post-selected shots for the flagship), the operating point
-t_h* and the LER-matched baseline selected from the table exactly as the
-`thresholds` stage does, and the estimator runs at the selected thresholds
-(200k accepted shots each; `--epochs` changes it). Nothing stored is reused.
-The run ends with a table of each quantity next to the paper's value and
-writes `<output dir>/reproduce/representative/<circuit>/summary.json`. The decoder
-characterization needs the micro-blossom container and is the longest part
-after the gap table (about 20 minutes for the flagship with 8 workers).
+Recomputes one configuration of the paper's grid from scratch with the
+paper's settings. The default is the flagship, `d_cultiv = 3, d_escape = 15,
+p = 1e-3`; `--d1 --d2 --p` select another one. The run does, in order:
+
+1. generates the circuit and scores its detectors (2M shots);
+2. builds the mask and the contracted DEM;
+3. characterizes the complete and the partial decoder on micro-blossom
+   (1000 shots each, at the paper's clock);
+4. compiles the board tree and its control-latency profile;
+5. samples the gap table at the paper's size (100M post-selected shots for
+   the flagship);
+6. selects the operating point t_h* and the LER-matched baseline from the
+   table, exactly as the `thresholds` stage does;
+7. runs the estimator at the selected thresholds (200k accepted shots each;
+   `--epochs` changes this).
+
+Nothing stored is reused. At the end it prints each quantity next to the
+paper's value and writes
+`<output dir>/reproduce/representative/<circuit>/summary.json`. Step 3 needs
+the micro-blossom container; after the gap table it is the longest step
+(about 20 minutes for the flagship with 8 workers).
 
 Two switches:
 
-- `--stored-decoder` copies the paper's mask and uses its stored decoder
-  characterization; everything else is recomputed. For a machine without the
-  container, and for the exact comparison below.
+- `--stored-decoder` skips steps 2 and 3: the run copies the paper's mask,
+  uses its stored decoder characterization, and recomputes everything else.
+  Use it on a machine without the container, or for the exact check below.
 - `--seed` (default 1) seeds the gap table, the attempt trace and the decoder
-  measurement. Sampling is deterministic, so `--seed 0` draws exactly the
-  paper's shots: with `--stored-decoder` every printed value then matches the
-  paper's, which is how the stored results can be checked. Any other seed is
-  an independent sample. The detector scores have no seed, so a rebuilt mask
-  differs from the paper's at its boundary by a few tens of detectors; the
-  run prints the difference.
+  measurement. The sampling is deterministic, so `--seed 0` draws exactly the
+  shots the paper used. Together with `--stored-decoder`, every printed value
+  then matches the paper's; this is the way to check the stored results. Any
+  other seed draws an independent sample. The detector scores are not seeded,
+  so a rebuilt mask differs from the paper's by a few tens of detectors at
+  its boundary; the run prints how many.
 
-What to expect from the default run (fresh mask, fresh samples, measured
-decoders): t_h* within a step or two of the paper's, preparation times within
-about 1%, and the iso-LER reduction within about one point. Re-measuring the
-flagship's decoders with the shipped container gives per-shot latencies that
-agree with the stored characterization on most shots and means 1.5%
-(complete) and about 3% (partial, on the paper's mask) below it; the stored
-files date from August 2026 in an earlier instance of the same image. The
-preparation times move by under 1%. `--table-shots` trades table precision
-for time: the LERs, t_h* and q depend on it, the preparation times do not.
+What to expect from the default run (new mask, new samples, re-measured
+decoders): t_h* within 2 dB of the paper's value, preparation times within
+about 1% of the paper's, and the iso-LER reduction within about one
+percentage point. Re-measured decoder latencies come out a few percent below
+the stored characterization; this moves the preparation times by less than
+1%. `--table-shots` trades precision for time: the LERs, t_h* and the
+baseline mixture q depend on the table size, the preparation times do not.
 
 ### 4. Rerun the campaigns
 
@@ -118,29 +126,39 @@ python experiments/reproduce.py full                # days; resumable
 python experiments/reproduce.py full --stage masks  # one stage
 ```
 
-Stages, in order: `circuits`, `essentials`, `masks`, `control`,
-`estimation`, `gap_tables`, `thresholds`, `ablation`, `figures`. Everything
-is written under `<output dir>/reproduce/full/`, which holds its own
-`circuits/` and `result/` in the layout of `experiments/`. Every stage skips
-work whose output is already there, so an interrupted run resumes, and a
-single `--stage` needs the outputs of the stages before it. Requirements:
-about 70 GB under the output directory, many cores (the paper used 32
-workers), and the micro-blossom toolchain container for the `masks` stage
-and the masked-syndrome part of `ablation`. Parallel characterization
-(`--workers N`) keeps one micro-blossom checkout per worker next to the main
-one, each several GB once built; the paper's 32-worker pool took about 190 GB.
+| Stage | What it does | Writes under `reproduce/full/` |
+|---|---|---|
+| `circuits` | Generates the 60 circuit folders of the grid (`d_cultiv` 3 and 5, `d_escape` 11–21, five `p`): the cultivation circuit, the gap circuit, their DEMs and the post-selected detector list | `circuits/<circuit>/` |
+| `essentials` | Scores every detector of each circuit by logical ambiguity, 2M shots | `circuits/<circuit>/*_logical_ambiguity_shots2000000.json` |
+| `masks` | Per circuit: sweeps K_Q (100k shots per candidate), selects the mask by modelled saving, builds it with closure and the contracted DEM, characterizes the complete and the partial decoder on micro-blossom (1000 shots) | `circuits/<circuit>/partial_<tag>/`, `result/mask_campaign/`, `result/mb_characterization/` |
+| `control` | Compiles the board tree (Q = 14, F = 29) and the control-latency profile of each circuit | `circuits/<circuit>/control_system/` |
+| `estimation` | Runs the estimator over the grid: the complete-only t_c sweep and the two-stage (t_c, t_h) sweep at 1M epochs, then the operating points at 10M | `result/runtime_estimation/<circuit>/`, `result/runtime_estimation/summary_csq14f29.json` |
+| `gap_tables` | Samples the per-shot gap tables: 20M post-selected shots per circuit, 100M for the `d_cultiv = 3` sweep configurations, 1B for `d_cultiv = 5` | `gap_tables/<circuit>/` |
+| `thresholds` | Selects t_h* and the LER-matched baseline of each configuration from its table (Fig. 8), and sweeps the thresholds for the frontiers (Figs. 9, 10) | `result/runtime_estimation/summary_csq14f29*.{json,md}`, `result/runtime_estimation/<circuit>/threshold_sweep_*.json` |
+| `ablation` | Gap-shift maps (Fig. 2a), mask-construction strategies (Table 3), the mask-size sweep (Fig. 6), the contraction ablation with PyMatching and micro-blossom (Fig. 7), control-parameter sensitivity | `result/gap_sensitivity/`, `result/mask_ablation/`, `result/mb_characterization/`, `result/runtime_estimation/control_sensitivity.*` |
+| `figures` | Every figure and table of section 1 | `result/figures/` |
 
-Two kinds of stored result are copied into the workspace instead of being
-recomputed, and the run says so: the FPGA synthesis tables
-(`result/synthesis/`, `result/mb_synthesis/`), which need Vivado, and,
-without the container, the decoder characterizations. Everything else is
-rebuilt from the circuits up. Within the workspace a result is never
-substituted for a mismatching one: an estimator result whose recorded inputs
-differ from the current files is rerun, and a gap table sampled with another
-mask stops the run with a message instead of being extended. Estimator
-result files record the worker count, because the trace is partitioned
-across workers; a result produced with another count is statistically
-equivalent and is reused when present.
+Everything is written under `<output dir>/reproduce/full/`, which holds its
+own `circuits/` and `result/` in the layout of `experiments/`. A stage skips
+any output that is already in the workspace, so an interrupted run resumes
+where it stopped; running a single `--stage` requires the outputs of the
+earlier stages to be there. The run needs about 70 GB under the output
+directory, many cores (the paper used 32 workers), and the micro-blossom
+toolchain container for the `masks` stage and the masked-syndrome part of
+`ablation`. Parallel characterization (`--workers N`) keeps one
+micro-blossom checkout per worker next to the main one, each several GB once
+built; the paper's 32-worker pool took about 190 GB.
+
+Two kinds of stored result are copied into the workspace rather than
+recomputed, and the run prints when it does so: the FPGA synthesis tables
+(`result/synthesis/`, `result/mb_synthesis/`), which need Vivado, and, when
+the container is missing, the decoder characterizations. Everything else is
+rebuilt from the circuits up. A result is never reused when its inputs have
+changed: an estimator result whose recorded inputs differ from the current
+files is rerun, and a gap table sampled with a different mask stops the run
+with a message instead of being extended. Estimator result files also record
+the worker count, because the trace is split across workers; a result
+produced with a different count is statistically equivalent and is reused.
 
 The paper's `data/circuits/` and `result/` stay as they are, so the
 workspace can be compared with them file by file.
