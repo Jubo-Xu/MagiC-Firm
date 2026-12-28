@@ -1,14 +1,18 @@
 #!/usr/bin/env python3
 """Entry point for reproducing the paper's results.
 
+Every level writes under <MAGICFIRM_OUT>/reproduce/<level>/ and never into
+experiments/data/circuits/ or experiments/result/, the paper's data.
+
     python experiments/reproduce.py figures [--only NAME ...] [--out-dir DIR]
         Redraw every figure and table from the stored results under
-        experiments/result/. Minutes; needs only the Python environment.
+        experiments/result/ into <out>/reproduce/figures/. Minutes; needs
+        only the Python environment.
     python experiments/reproduce.py quick [--out-dir DIR] [--workers N]
         The method end to end on one small circuit (d_cultiv 3, d_escape 11,
         p 1e-3): circuit folder, detector scores, mask and contracted DEM,
         preparation-time estimation and a gap table. A few minutes with
-        8 workers; writes under <out>/quick/ and never touches the paper's data.
+        8 workers; writes under <out>/reproduce/quick/.
     python experiments/reproduce.py representative [--d1 D --d2 D --p P] [--seed S] [--stored-decoder] [--workers N] ...
         One of the paper's configurations (default the flagship: d_cultiv 3,
         d_escape 15, p 1e-3) recomputed from scratch with the paper's settings
@@ -19,14 +23,16 @@
         paper's value. --stored-decoder uses the paper's mask and stored
         characterization instead (no container needed); --seed 0 draws the
         paper's exact samples. The flagship takes about 1.5 hours with 8
-        workers; writes under <out>/representative/<circuit>/.
+        workers; writes under <out>/reproduce/representative/<circuit>/.
     python experiments/reproduce.py full [--stage NAME ...] [--dry-run] [--workers N]
         The paper's campaigns with the paper's parameters, in order, each
         stage resumable: circuits, essentials, masks, control, estimation,
         gap_tables, thresholds, ablation, figures. Days of compute, about
-        70 GB under MAGICFIRM_OUT; the masks stage and the masked-syndrome
-        part of ablation need the micro-blossom toolchain container. The
-        FPGA synthesis (Vivado) is a separate flow under hardware/.
+        70 GB under <out>/reproduce/full/, which holds its own circuits/ and
+        result/ in the layout of experiments/; a stage skips what is already
+        there. The masks stage and the masked-syndrome part of ablation need
+        the micro-blossom toolchain container. The FPGA synthesis (Vivado)
+        is a separate flow under hardware/; its results are copied in.
 
 Each figure or table is produced by one script under experiments/figures/,
 which can also be run on its own (see its --help).
@@ -42,6 +48,7 @@ import paths                                                               # noq
 
 FIG = paths.EXPERIMENTS / "figures"
 R = paths.RESULT
+REPRODUCE = paths.OUT / "reproduce"            # one workspace per level
 FLAGSHIP = "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y"
 
 # name, what it shows, script, arguments (the output folder is appended via `out_flag`)
@@ -144,7 +151,7 @@ def run_quick(args) -> int:
     import numpy as np
     from gap_table import rule_stats
     W = args.workers
-    Q = (args.out_dir or paths.OUT / "quick").resolve(); (Q / "logs").mkdir(parents=True, exist_ok=True)
+    Q = (args.out_dir or REPRODUCE / "quick").resolve(); (Q / "logs").mkdir(parents=True, exist_ok=True)
     env = {"MAGICFIRM_OUT": str(Q)}           # traces, gap tables and caches of this run live under Q
     folder = Q / "circuits" / QUICK_NAME
     stem = folder / f"{QUICK_NAME}.stim"
@@ -205,6 +212,7 @@ import shutil
 COMPILER = paths.REPO / "hardware" / "compiler" / "control_system"
 CS_Q, CS_F = 14, 29
 ESS_SHOTS = 2_000_000
+GRID_D1 = (3, 5)                     # the paper's grid: d_cultiv 3 and 5 at the generator's default d_escape and p lists
 FLAGSHIPS = {3: "end2end_d1=3_d2=15_r1=3_r2=0_p=0.001_inj=unitary_b=Y", 5: "end2end_d1=5_d2=15_r1=5_r2=0_p=0.001_inj=unitary_b=Y"}
 # threshold sweeps of the design-space figures: (circuit, mask tag); their gap tables
 # hold 100M shots (d_cultiv 3) or 1B shots (d_cultiv 5); every other campaign circuit 20M
@@ -245,7 +253,7 @@ def full_stage_commands(stage, W, mb_ok):
     C = paths.CIRCUITS
     out = []
     if stage == "circuits":
-        out.append(("circuit folders, paper grid", [py, GEN / "gen_circuit_folders.py"], None, None))
+        out.append(("circuit folders, paper grid", [py, GEN / "gen_circuit_folders.py", "--d1", *GRID_D1], None, None))
     elif stage == "essentials":
         for f in sorted(C.glob("end2end_*")):
             ess = f / f"{f.name}_logical_ambiguity_shots{ESS_SHOTS}.json"
@@ -313,20 +321,44 @@ def full_stage_commands(stage, W, mb_ok):
         out.append(("control-parameter sensitivity, d_cultiv 3 flagship", [py, GEN / "run_control_sensitivity.py", "--only", FLAGSHIPS[3],
                     "--q", 14, 20, "--gbps", 10, 25, "--l-fixed", 100, 157, 300, "--clock", 100, 200, "--legacy-link", "--workers", W], None, None))
     elif stage == "figures":
-        out.append(("paper figures and tables", [py, paths.EXPERIMENTS / "reproduce.py", "figures"], None, None))
+        out.append(("paper figures and tables", [py, paths.EXPERIMENTS / "reproduce.py", "figures", "--out-dir", R / "figures"], None, None))
     return out
 
 
+STORED = paths.EXPERIMENTS / "result"          # the paper's results, read only
+
+
 def run_full(args) -> int:
-    import time
+    import os, shutil, time
+    inside = os.environ.get("MAGICFIRM_REPRODUCE_FULL")
+    ws = pathlib.Path(inside) if inside else REPRODUCE / "full"
+    if not inside:
+        # Point every path at the workspace and restart, so that this process's
+        # own path constants (R, paths.CIRCUITS) and every child script use it.
+        for d in ("circuits", "result"):
+            (ws / d).mkdir(parents=True, exist_ok=True)
+        os.environ.update(MAGICFIRM_REPRODUCE_FULL=str(ws), MAGICFIRM_OUT=str(ws),
+                          MAGICFIRM_CIRCUITS=str(ws / "circuits"), MAGICFIRM_RESULT=str(ws / "result"))
+        os.execv(sys.executable, [sys.executable, *sys.argv])
     stages = args.stage or STAGES
     bad = [s for s in stages if s not in STAGES]
     if bad:
         sys.exit(f"unknown stage(s) {bad}; choose from {STAGES}")
     mb_ok = mb_toolchain_available()
-    logs = paths.OUT / "full_logs"; logs.mkdir(parents=True, exist_ok=True)
-    print(f"full reproduction: stages {stages}; {args.workers} workers; micro-blossom toolchain "
+    logs = ws / "logs"; logs.mkdir(parents=True, exist_ok=True)
+    print(f"full reproduction in {ws}: stages {stages}; {args.workers} workers; micro-blossom toolchain "
           f"{'available' if mb_ok else 'NOT available'}; logs under {logs}\n")
+    copies = [("FPGA synthesis results (Vivado flow, not rerun)", "synthesis"),
+              ("decoder synthesis results (Vivado flow, not rerun)", "mb_synthesis")]
+    if not mb_ok:
+        copies.append(("decoder characterizations (toolchain missing)", "mb_characterization"))
+    print("== stored results copied in, not regenerated")
+    for what, sub in copies:
+        if args.dry_run:
+            print(f"   {what}\n      copy {STORED / sub} -> {R / sub}"); continue
+        if (R / sub).exists():
+            print(f"   {what:70s} done"); continue
+        shutil.copytree(STORED / sub, R / sub); print(f"   {what:70s} copied")
     for stage in stages:
         cmds = full_stage_commands(stage, args.workers, mb_ok)
         print(f"== {stage} ({len(cmds)} commands)")
@@ -388,7 +420,7 @@ def run_representative(args) -> int:
     P = paper_config(args.d1, args.d2, args.p)
     name, tag, tc = P["name"], P["tag"], P["tc"]
     shots = args.table_shots or P["table_shots"]
-    Q = ((args.out_dir or paths.OUT / "representative") / (name + ("_stored-decoder" if args.stored_decoder else ""))).resolve()
+    Q = ((args.out_dir or REPRODUCE / "representative") / (name + ("_stored-decoder" if args.stored_decoder else ""))).resolve()
     (Q / "logs").mkdir(parents=True, exist_ok=True)
     env = {"MAGICFIRM_OUT": str(Q)}           # traces, gap tables and caches of this run live under Q
     folder = Q / "circuits" / name
@@ -523,15 +555,15 @@ def main():
     sub = ap.add_subparsers(dest="cmd", required=True)
     f = sub.add_parser("figures", help="redraw every figure and table from stored results")
     f.add_argument("--only", nargs="+", metavar="NAME", help="subset: " + " ".join(x[0] for x in FIGURES))
-    f.add_argument("--out-dir", type=pathlib.Path, default=R / "figures")
+    f.add_argument("--out-dir", type=pathlib.Path, default=REPRODUCE / "figures")
     q = sub.add_parser("quick", help="the method end to end on one small circuit")
-    q.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/quick)")
+    q.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/reproduce/quick)")
     q.add_argument("--workers", type=int, default=8)
     rp = sub.add_parser("representative", help="one of the paper's configurations recomputed from scratch")
     rp.add_argument("--d1", type=int, default=REP_D1, help="cultivation distance")
     rp.add_argument("--d2", type=int, default=REP_D2, help="escape distance")
     rp.add_argument("--p", type=float, default=REP_P, help="physical error rate")
-    rp.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/representative)")
+    rp.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/reproduce/representative)")
     rp.add_argument("--workers", type=int, default=8)
     rp.add_argument("--table-shots", type=int, default=None,
                     help="post-selected shots of the gap table (default: the paper's for this configuration, "

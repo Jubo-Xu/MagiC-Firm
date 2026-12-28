@@ -12,7 +12,7 @@ experiments/
 ├── tools/           maintenance scripts and the mask viewer notebook
 ├── lib/             code shared by the scripts (paths, naming, plotting, campaign helpers)
 ├── data/circuits/   inputs: one folder per circuit (circuit, DEMs, detector scores, masks)
-└── result/          stored results the figures read; result/figures/ holds the outputs
+└── result/          stored results the figures read, including the paper's copies of the figures
 ```
 
 Each subfolder has its own README describing its scripts. The method itself
@@ -22,7 +22,9 @@ call it.
 ## Reproducing the paper
 
 Four levels, from cheapest to most complete. All need the setup in the
-[root README](../README.md).
+[root README](../README.md). Every level writes under
+`<output dir>/reproduce/<level>/` and never into `data/circuits/` or
+`result/`, the paper's data.
 
 ### 1. Redraw the figures from stored results
 
@@ -30,8 +32,9 @@ Four levels, from cheapest to most complete. All need the setup in the
 python experiments/reproduce.py figures            # a few minutes, Python only
 ```
 
-Writes every figure and table to `experiments/result/figures/`. The table
-below maps them to the paper.
+Writes every figure and table to `<output dir>/reproduce/figures/`; the
+paper's copies are under `result/figures/`. The table below maps them to
+the paper.
 
 | Paper item | Output files | Script |
 |---|---|---|
@@ -58,7 +61,7 @@ scores, mask with closure and contracted DEM, complete-only and two-stage
 estimation, a 1M-shot gap table, and a printed summary with the
 preparation-time reduction. Decoder latencies come from the stored
 micro-blossom characterization of this circuit. Everything is written under
-`<output dir>/quick/`; the paper's data is not touched.
+`<output dir>/reproduce/quick/`.
 
 ### 3. Recompute one of the paper's configurations
 
@@ -78,7 +81,7 @@ t_h* and the LER-matched baseline selected from the table exactly as the
 `thresholds` stage does, and the estimator runs at the selected thresholds
 (200k accepted shots each; `--epochs` changes it). Nothing stored is reused.
 The run ends with a table of each quantity next to the paper's value and
-writes `<output dir>/representative/<circuit>/summary.json`. The decoder
+writes `<output dir>/reproduce/representative/<circuit>/summary.json`. The decoder
 characterization needs the micro-blossom container and is the longest part
 after the gap table (about 20 minutes for the flagship with 8 workers).
 
@@ -114,43 +117,31 @@ python experiments/reproduce.py full --stage masks  # one stage
 ```
 
 Stages, in order: `circuits`, `essentials`, `masks`, `control`,
-`estimation`, `gap_tables`, `thresholds`, `ablation`, `figures`. Every
-stage skips work whose output exists. Requirements: about 70 GB under the
-output directory, many cores (the paper used 32 workers), and the
-micro-blossom toolchain container for the `masks` stage and the
-masked-syndrome part of `ablation`. Without the container those commands
-are skipped and later stages use the stored decoder characterizations.
-Parallel characterization (`--workers N`) keeps one micro-blossom checkout
-per worker next to the main one, each several GB once built; the paper's
-32-worker pool took about 190 GB.
+`estimation`, `gap_tables`, `thresholds`, `ablation`, `figures`. Everything
+is written under `<output dir>/reproduce/full/`, which holds its own
+`circuits/` and `result/` in the layout of `experiments/`. Every stage skips
+work whose output is already there, so an interrupted run resumes, and a
+single `--stage` needs the outputs of the stages before it. Requirements:
+about 70 GB under the output directory, many cores (the paper used 32
+workers), and the micro-blossom toolchain container for the `masks` stage
+and the masked-syndrome part of `ablation`. Parallel characterization
+(`--workers N`) keeps one micro-blossom checkout per worker next to the main
+one, each several GB once built; the paper's 32-worker pool took about 190 GB.
 
-What each stage reuses, and how to make it recompute:
+Two kinds of stored result are copied into the workspace instead of being
+recomputed, and the run says so: the FPGA synthesis tables
+(`result/synthesis/`, `result/mb_synthesis/`), which need Vivado, and,
+without the container, the decoder characterizations. Everything else is
+rebuilt from the circuits up. Within the workspace a result is never
+substituted for a mismatching one: an estimator result whose recorded inputs
+differ from the current files is rerun, and a gap table sampled with another
+mask stops the run with a message instead of being extended. Estimator
+result files record the worker count, because the trace is partitioned
+across workers; a result produced with another count is statistically
+equivalent and is reused when present.
 
-| Stage | Reused when present | Recomputed by |
-|---|---|---|
-| `circuits` | the circuit folder under `experiments/data/circuits/` (tracked) | deleting the folder |
-| `essentials` | the score file in the circuit folder (tracked) | deleting it |
-| `masks` | per circuit: the K_Q sweep under `<output dir>/mask_campaign/`, the chosen mask folder (tracked), its micro-blossom characterization in `result/mb_characterization/` (tracked) | deleting the item; the characterization needs the container |
-| `control` | the board tree and latency profile under `control_system/` in the circuit folder (tracked) | deleting them |
-| `estimation` | a result in `result/runtime_estimation/` whose recorded inputs (mask, DEM, characterizations, control profile, epochs) match the current files | changing an input, or deleting the file |
-| `gap_tables` | the table under `<output dir>/gap_tables/`, extended chunk by chunk to the requested shots | deleting it |
-| `thresholds` | nothing: t_h* and the LER-matched baselines are rederived from the tables; the estimator runs they need are reused as in `estimation` | always |
-| `ablation` | each result file under `result/mask_ablation/`, `result/gap_sensitivity/`, `result/mb_characterization/` | deleting it |
-
-No stage substitutes a stored result for a mismatching one: an estimator
-result whose recorded inputs differ from the current files is rerun, and a
-gap table sampled with another mask stops the run with a message instead of
-being extended.
-
-Two things to know before running it on a checkout that already holds the
-paper's results:
-
-- The stored results are the subset the paper needed. A full run computes
-  the missing sweep points and rewrites the summary files; the `thresholds`
-  stage then re-derives the operating points from the gap tables.
-- Estimator result files record the worker count, because the trace is
-  partitioned across workers. A result produced with another worker count
-  is statistically equivalent and is reused when present.
+The paper's `data/circuits/` and `result/` stay as they are, so the
+workspace can be compared with them file by file.
 
 The FPGA synthesis is a separate flow that needs Vivado; see
 [`../hardware/synth/`](../hardware/synth/README.md). Its stored summary is
@@ -188,7 +179,8 @@ so a sweep can be restricted or changed without editing them.
 |---|---|---|
 | Circuit folders: circuit, DEMs, detector scores, masks, control trees | `data/circuits/` | yes |
 | Distilled results: summaries, characterizations, accuracy tables, figures | `result/` | yes |
-| Shot traces, gap tables, decoder runs, latency caches, quick workspaces | `<output dir>/` | no |
+| Shot traces, gap tables, decoder runs, latency caches | `<output dir>/` | no |
+| Reproduction workspaces, one per level | `<output dir>/reproduce/` | no |
 
 The output directory defaults to `out/` in the repository and is set by
 `setup_local.sh` or the `MAGICFIRM_OUT` environment variable (see

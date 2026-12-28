@@ -81,6 +81,9 @@ python experiments/reproduce.py representative   # one paper configuration from 
 python experiments/reproduce.py full      # the campaigns, days; --dry-run prints the commands
 ```
 
+All four write under `<output dir>/reproduce/`; the data in the repository
+is never overwritten.
+
 [`experiments/README.md`](experiments/README.md) explains what each level
 needs and produces, which figure each script generates, and how to run
 your own experiments with the same scripts.

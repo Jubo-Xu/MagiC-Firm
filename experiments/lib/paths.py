@@ -7,6 +7,11 @@
 #   MAGICFIRM_OUT           large generated data        default <repo>/out
 #   MAGICFIRM_MB_ROOT       micro-blossom checkout      default <repo>/micro-blossom
 #   MAGICFIRM_MB_CONTAINER  toolchain container name    default mb-magicfirm-<user>
+#   MAGICFIRM_CIRCUITS      circuit folders             default experiments/data/circuits
+#   MAGICFIRM_RESULT        stored results              default experiments/result
+#
+# The last two exist for reproduce.py full, which points them at its own
+# workspace so the paper's data is never written to.
 #
 # Every experiment script starts with:
 #   import sys, pathlib; sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "lib"))
@@ -23,8 +28,6 @@ LIB = EXPERIMENTS / "lib"
 ALGORITHMS = REPO / "algorithms"
 CULTIV_SRC = REPO / "magic_state_cultivation" / "upstream" / "src"
 CULTIV_TOOLS = REPO / "magic_state_cultivation"        # circuit_generator and patches
-CIRCUITS = EXPERIMENTS / "data" / "circuits"
-RESULT = EXPERIMENTS / "result"
 CONFIG_FILE = REPO / ".magicfirm.env"
 
 
@@ -58,6 +61,8 @@ def _dir(name: str, default: pathlib.Path) -> pathlib.Path:
 
 
 OUT = _dir("MAGICFIRM_OUT", REPO / "out")
+CIRCUITS = _dir("MAGICFIRM_CIRCUITS", EXPERIMENTS / "data" / "circuits")
+RESULT = _dir("MAGICFIRM_RESULT", EXPERIMENTS / "result")
 MB_ROOT = _dir("MAGICFIRM_MB_ROOT", REPO / "micro-blossom")
 MB_CONTAINER = setting("MAGICFIRM_MB_CONTAINER", f"mb-magicfirm-{getpass.getuser()}")
 
@@ -80,7 +85,8 @@ def setup_imports() -> None:
 
 def summary() -> str:
     return "\n".join(f"{k:14s} {v}" for k, v in (
-        ("REPO", REPO), ("OUT", OUT), ("MB_ROOT", MB_ROOT), ("MB_CONTAINER", MB_CONTAINER),
+        ("REPO", REPO), ("OUT", OUT), ("CIRCUITS", CIRCUITS), ("RESULT", RESULT),
+        ("MB_ROOT", MB_ROOT), ("MB_CONTAINER", MB_CONTAINER),
         ("config file", CONFIG_FILE if CONFIG_FILE.is_file() else f"{CONFIG_FILE} (absent)")))
 
 

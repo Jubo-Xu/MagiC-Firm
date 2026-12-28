@@ -3,7 +3,7 @@
 One script per paper figure or table. Each reads stored results under
 `experiments/result/` and writes PDF, PNG and CSV (or Markdown) files.
 `python experiments/reproduce.py figures` runs all of them with the paper's
-arguments into `experiments/result/figures/`; each can also be run alone.
+arguments into `<output dir>/reproduce/figures/`; each can also be run alone.
 
 | Script | Shows | Main inputs |
 |---|---|---|
