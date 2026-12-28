@@ -85,6 +85,8 @@ def build_arg_parser() -> argparse.ArgumentParser:
     lat.add_argument("--mb-seed", type=int, default=0)
     lat.add_argument("--mb-shots", type=int, default=1000,
                      help="shots in the MB result JSON name (Mode A)")
+    lat.add_argument("--mb-result-dir", type=pathlib.Path, default=MB_RESULT_DIR,
+                     help="where the micro-blossom characterization JSONs are (default experiments/result/mb_characterization)")
     lat.add_argument("--mb-freq", type=float, default=43e6)
     lat.add_argument("--mb-freq-partial", type=float, default=None,
                      help="clock of the partial decoder (default: --mb-freq)")
@@ -150,9 +152,9 @@ def build_estimator(args, cf, complete, partial, *, epoch: int,
     if args.latency == "mb":
         load_mb_constants(
             est,
-            complete_json=cf.mb_result_json(MB_RESULT_DIR, shots=args.mb_shots,
+            complete_json=cf.mb_result_json(args.mb_result_dir, shots=args.mb_shots,
                                             complete=True, **mb),
-            partial_json=(cf.mb_result_json(MB_RESULT_DIR, shots=args.mb_shots, **mb_p)
+            partial_json=(cf.mb_result_json(args.mb_result_dir, shots=args.mb_shots, **mb_p)
                           if partial is not None else None))
     elif args.latency == "mb_trace":
         load_mb_latency_table(
@@ -229,7 +231,7 @@ def main() -> None:
     from gap_table import result_fingerprint
     inputs = result_fingerprint(cf.folder, args.partial, mb_shots=args.mb_shots, mb_seed=args.mb_seed,
                                 mb_freq_hz=args.mb_freq, mb_freq_partial_hz=args.mb_freq_partial,
-                                control_latency=args.control_latency)
+                                control_latency=args.control_latency, mb_result_dir=args.mb_result_dir)
     est.statistics["config"] = {
         "folder": cf.folder.name, "partial": args.partial, "decoder_key": cf.decoder_key,
         "mask_sha": inputs["mask_sha"], "inputs": inputs,      # DEM/mask, MB characterization, control profile
@@ -244,7 +246,7 @@ def main() -> None:
                           round_gate_ns=est.layer_gate_times_ns.tolist(),
                           last_kept_layer=est.last_kept_layer),
         "latency": dict(source=args.latency, mb_seed=args.mb_seed, mb_shots=args.mb_shots,
-                        mb_freq_hz=args.mb_freq, mb_freq_partial_hz=args.mb_freq_partial or args.mb_freq,
+                        mb_result_dir=paths.rel(args.mb_result_dir), mb_freq_hz=args.mb_freq, mb_freq_partial_hz=args.mb_freq_partial or args.mb_freq,
                         decoder_ns=args.decoder_ns,
                         partial_decoder_ns=args.partial_decoder_ns),
         "attempts": dict(trace=args.trace, trace_seed=args.trace_seed,

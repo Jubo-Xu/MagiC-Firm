@@ -40,7 +40,7 @@ sys.path.insert(0, next(str(p / "lib") for p in pathlib.Path(__file__).resolve()
 import paths; paths.setup_imports()                                         # noqa: E402,E702
 REPO = paths.REPO
 import campaign as rec                                                     # noqa: E402
-from gap_table import rule_stats, mask_fingerprint, GAP_TABLE_DIR as GAP_OUT  # noqa: E402
+from gap_table import select_operating_point, mask_fingerprint, GAP_TABLE_DIR as GAP_OUT  # noqa: E402
 
 
 
@@ -78,33 +78,12 @@ def main():
         meta = json.loads(table.with_suffix(".meta.json").read_text())
         if meta.get("mask_sha") != mask_fingerprint(rec.CIRCUITS / name, tag):
             rec.log(f"skip {name}: gap table fingerprint missing or stale (verify_gap_table.py)"); continue
-        cap = int(gp.max())
-        # held-out split: SELECT t_h* on the first half, EVALUATE (LER, matching) on the second half
-        h = len(gc) // 2
-        A = (gc[:h], gp[:h], err[:h]); B = (gc[h:], gp[h:], err[h:])
-        ler_bA = rule_stats(*A, tc=tc)[2]
-        th_star = None
-        for th in range(int(tc), cap + 1):
-            if rule_stats(*A, tc=tc, tl=0, th=th)[2] <= (1 + args.rel_tol) * ler_bA:
-                th_star = th; break
-        n_b, e_b, ler_b = rule_stats(*B, tc=tc)
-        n_p, e_p, ler_p = rule_stats(*B, tc=tc, tl=0, th=th_star)
+        # held-out split: select t_h* on the first half, evaluate (LER, matching) on the second
+        op = select_operating_point(gc, gp, err, tc, args.rel_tol, args.tc_grid)
+        th_star, cap = op["th_star"], op["cap"]
+        n_b, e_b, ler_b, n_p, e_p, ler_p = (op[k] for k in ("n_base", "e_base", "ler_base", "n_pcp", "e_pcp", "ler_pcp"))
+        t1, t2, qq, note, grid_s = op["t1"], op["t2"], op["q"], op["note"], op["grid"]
         old = r.get("th_star")
-        # tc-matched baseline on the evaluation half. Operational definition: each magic-state
-        # PREPARATION uses threshold t1 with probability 1-q and t2 with probability q for its whole
-        # retry sequence, so both the LER and the mean preparation time are linear mixtures:
-        # LER_mix = (1-q) L1 + q L2,  T_mix = (1-q) T1 + q T2  (same q, same definition).
-        grid_s = {t: rule_stats(*B, tc=t) for t in sorted(set(args.tc_grid) | {int(tc)})}
-        tcs = sorted(grid_s); note = ""
-        if ler_p > grid_s[tcs[0]][2]:
-            t1 = t2 = tcs[0]; qq = 0.0; note = f"pcp LER above tc={tcs[0]} (clamped)"
-        elif ler_p < grid_s[tcs[-1]][2]:
-            t1 = t2 = tcs[-1]; qq = 0.0; note = f"pcp LER below tc={tcs[-1]} (clamped)"
-        else:
-            for a, b in zip(tcs, tcs[1:]):
-                L1, L2 = grid_s[a][2], grid_s[b][2]
-                if L1 >= ler_p >= L2:
-                    t1, t2 = a, b; qq = (L1 - ler_p) / (L1 - L2) if L1 != L2 else 0.0; break
         rec.log(f"{name[8:36]}: table {len(gc)/1e6:.0f}M (select/eval halves)  LER_base {ler_b:.2e} ({e_b} errs)  th* {old} -> {th_star}  "
                 f"LER_pcp {ler_p:.2e} ({e_p} errs, {ler_p/ler_b:.3f}x)  tc_b {t1 + qq*(t2-t1):.2f} [{t1},{t2}] {note}")
         if args.dry_run:
@@ -130,7 +109,7 @@ def main():
         r.update(th_star=th_star, partial=part, th_from="tables", th_previous=old,
                  table={"file": paths.rel(table), "shots": int(len(gc)), "split": "select on first half, evaluate on second",
                         "mask_sha": meta["mask_sha"], "rel_tol": args.rel_tol,
-                        "eval_half": {"shots": int(len(gc) - h), "n_base": int(n_b), "E_base": int(e_b), "ler_base": ler_b,
+                        "eval_half": {"shots": int(op["eval_shots"]), "n_base": int(n_b), "E_base": int(e_b), "ler_base": ler_b,
                                       "n_pcp": int(n_p), "E_pcp": int(e_p), "ler_pcp": ler_p,
                                       "grid": {str(t): {"n": int(v[0]), "E": int(v[1]), "ler": v[2]} for t, v in grid_s.items()}},
                         "cap": cap},

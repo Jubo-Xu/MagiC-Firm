@@ -209,6 +209,8 @@ def main() -> None:
                          "(unmasked detectors forced to 0). Separate latency cache and result file "
                          "(suffix _mask-<tag>).")
     ap.add_argument("--shots", type=int, default=1000)
+    ap.add_argument("--result-dir", type=pathlib.Path, default=paths.RESULT / "mb_characterization",
+                    help="where the result JSON goes (default experiments/result/mb_characterization)")
     ap.add_argument("--seed", type=int, default=0)
     ap.add_argument("--frequency", type=float, default=100e6)
     ap.add_argument("--measurement-cycle-ns", type=int, default=1000)
@@ -406,8 +408,7 @@ def main() -> None:
                 "rows_used": int(args.shots),
                 "rows_available": int(len(merged["on_us"]))},
     }
-    out_json = (paths.RESULT / "mb_characterization"
-                / f"{cfg['key']}__s{args.seed}_n{args.shots}_{ftag}{sched_suffix}.json")
+    out_json = args.result_dir / f"{cfg['key']}__s{args.seed}_n{args.shots}_{ftag}{sched_suffix}.json"
     out_json.parent.mkdir(parents=True, exist_ok=True)
     out_json.write_text(json.dumps(result, indent=2))
     print("wrote", out_json)

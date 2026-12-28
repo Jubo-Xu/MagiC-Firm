@@ -7,8 +7,19 @@
     python experiments/reproduce.py quick [--out-dir DIR] [--workers N]
         The method end to end on one small circuit (d_cultiv 3, d_escape 11,
         p 1e-3): circuit folder, detector scores, mask and contracted DEM,
-        preparation-time estimation and a gap table. About five minutes with
+        preparation-time estimation and a gap table. A few minutes with
         8 workers; writes under <out>/quick/ and never touches the paper's data.
+    python experiments/reproduce.py representative [--d1 D --d2 D --p P] [--seed S] [--stored-decoder] [--workers N] ...
+        One of the paper's configurations (default the flagship: d_cultiv 3,
+        d_escape 15, p 1e-3) recomputed from scratch with the paper's settings
+        for it: circuit, detector scores, mask, decoder latencies measured on
+        micro-blossom, board tree and control latencies, the gap table, the
+        operating point t_h* and the LER-matched baseline, and the estimator
+        runs behind the preparation-time reduction, each printed next to the
+        paper's value. --stored-decoder uses the paper's mask and stored
+        characterization instead (no container needed); --seed 0 draws the
+        paper's exact samples. The flagship takes about 1.5 hours with 8
+        workers; writes under <out>/representative/<circuit>/.
     python experiments/reproduce.py full [--stage NAME ...] [--dry-run] [--workers N]
         The paper's campaigns with the paper's parameters, in order, each
         stage resumable: circuits, essentials, masks, control, estimation,
@@ -22,6 +33,7 @@ which can also be run on its own (see its --help).
 """
 import argparse
 import pathlib
+import re
 import subprocess
 import sys
 
@@ -329,6 +341,183 @@ def run_full(args) -> int:
     return 0
 
 
+# ---------------------------------------------------------------- representative
+REP_D1, REP_D2, REP_P = 3, 15, 0.001                # default: the paper's flagship
+REP_TC_GRID, REP_REL_TOL = [29, 31, 33, 35], 0.25   # the thresholds stage's settings
+REP_EPOCHS = 200_000
+
+
+def paper_config(d1, d2, p):
+    """The paper's settings and results for one configuration: mask tag and K_Q,
+    decoder clock, t_c, gap-table size, operating point and LER-matched baseline
+    from the stored summary; control latencies from the stored profile; the
+    complete-only preparation times on the t_c grid from the stored result files."""
+    import campaign as rec
+    name = f"end2end_d1={d1}_d2={d2}_r1={d1}_r2=0_p={p:g}_inj=unitary_b=Y"
+    summary = json.loads((R / "runtime_estimation" / f"summary_csq{CS_Q}f{CS_F}.json").read_text())
+    if name not in summary or "tc_matched" not in summary[name]:
+        have = sorted({(r["d1"], r["d2"], r["p"]) for r in summary.values() if "tc_matched" in r})
+        sys.exit(f"no paper operating point for d1={d1} d2={d2} p={p:g}; the paper's configurations are\n  "
+                 + "\n  ".join(f"--d1 {a} --d2 {b} --p {c:g}" for a, b, c in have))
+    r = summary[name]
+    m, ev = r["tc_matched"], r["table"]["eval_half"]
+    a = argparse.Namespace(epochs=0, workers=32, cs_tag=f"_csq{CS_Q}f{CS_F}")
+    grid = {}
+    for t in REP_TC_GRID:
+        for a.epochs in (10_000_000, 1_000_000):        # the refined run when the paper has one
+            f = rec.expected_path(name, "complete", f"single_tc{t}", a)
+            if f.exists():
+                grid[t] = rec.summarize(f)["prep_us"]; break
+    prof = json.loads(profile_of(name).read_text())
+    return dict(name=name, d1=d1, d2=d2, p=p, tag=r["partial_tag"],
+                kq=int(re.fullmatch(r"partial_qexp(\d+)_cl_wc15", r["partial_tag"]).group(1)),
+                freq_hz=float(r["frequency_hz"]), tc=float(r["tc"]), table_shots=r["table"]["shots"],
+                th_star=r["th_star"], ler_base=ev["ler_base"], ler_pcp=ev["ler_pcp"],
+                t1=m["bracket"][0], t2=m["bracket"][1], q=m["q"], tc_b=m["tc_b"], grid=grid,
+                prep_pcp=r["partial"]["prep_us"], prep_matched=m["baseline"]["prep_us"], reduction=m["reduction"],
+                deliver_ns=prof["deliver_ns"], gap_feedback_ns=prof["gap_feedback_ns"])
+
+
+def run_representative(args) -> int:
+    import time
+    import numpy as np
+    import campaign as rec
+    from gap_table import select_operating_point, mask_fingerprint
+    from naming import freq_tag
+    W, E, S = args.workers, args.epochs, args.seed
+    P = paper_config(args.d1, args.d2, args.p)
+    name, tag, tc = P["name"], P["tag"], P["tc"]
+    shots = args.table_shots or P["table_shots"]
+    Q = ((args.out_dir or paths.OUT / "representative") / (name + ("_stored-decoder" if args.stored_decoder else ""))).resolve()
+    (Q / "logs").mkdir(parents=True, exist_ok=True)
+    env = {"MAGICFIRM_OUT": str(Q)}           # traces, gap tables and caches of this run live under Q
+    folder = Q / "circuits" / name
+    ref = paths.CIRCUITS / name                # the paper's folder, read only
+    mb_paper = R / "mb_characterization"
+    mb_dir = mb_paper if args.stored_decoder else Q / "mb_characterization"
+    mb_seed = 0 if args.stored_decoder else S  # the stored characterization is the paper's trace, seed 0
+    if not args.stored_decoder:
+        if not mb_toolchain_available():
+            sys.exit("the default run measures the decoders on micro-blossom and needs its toolchain container "
+                     "(docker image micro-blossom, see the root README); without it pass --stored-decoder")
+        if not Q.is_relative_to(paths.OUT):
+            sys.exit(f"measuring on micro-blossom needs the workspace under MAGICFIRM_OUT ({paths.OUT}), "
+                     "the directory the container mounts; pass --stored-decoder or drop --out-dir")
+    print(f"representative reproduction: {name}\n{W} workers, seed {S}{' (the paper' + chr(39) + 's draws)' if S == 0 else ''}, "
+          f"workspace {Q}\n"
+          + ("the paper's mask and stored decoder characterization (--stored-decoder); everything else recomputed\n"
+             if args.stored_decoder else
+             f"everything recomputed, the decoder latencies measured on micro-blossom at {P['freq_hz'] / 1e6:g} MHz\n"))
+    t0 = time.time()
+
+    def stage(what, done, cmd, log, **kw):
+        if done():
+            print(f"{what:52s} exists, skip"); return
+        t = time.time(); sh(cmd, Q / "logs" / log, env=env, **kw)
+        print(f"{what:52s} {time.time() - t:6.0f} s")
+    py, alg = sys.executable, paths.ALGORITHMS
+
+    # inputs: circuit, scores, mask, control tree and latencies
+    stage("circuit folder + gap DEM", lambda: (folder / "postselected_detectors.json").exists(),
+          [py, GEN / "gen_circuit_folders.py", "--d1", P["d1"], "--d2", P["d2"], "--p", P["p"], "--out-root", Q / "circuits"], "1_circuit.log")
+    mb_file = lambda v: f"{name}__{v}__s{mb_seed}_n{rec.MB_SHOTS}_{freq_tag(P['freq_hz'])}_realsched.json"
+    if args.stored_decoder:
+        if not (folder / tag / "contracted.dem").exists():
+            shutil.copytree(ref / tag, folder / tag)
+        print(f"{'mask and decoder latencies':52s} the paper's")
+    else:
+        ess = folder / f"{name}_logical_ambiguity_shots{ESS_SHOTS}.json"
+        stage(f"logical-ambiguity scores, {ESS_SHOTS:,} shots", ess.exists,
+              [py, alg / "gen_essentials.py", "--circuit", folder / f"{name}.stim", "--out", folder, "--type", "logical_ambiguity",
+               "--shots", ESS_SHOTS, "--workers", W], "2_essentials.log")
+        stage(f"mask K_Q={P['kq']} + closure + contraction", lambda: (folder / tag / "contracted.dem").exists(),
+              [py, alg / "gen_partial_mask_dem.py", "--out", folder, "--base-size", P["kq"], "--q-type", "exp",
+               "--closure", "--contract", "--weight-cutoff", 15.0, "--essentials-logical-ambiguity", ess], "3_mask.log")
+        mine, theirs = np.load(folder / tag / "mask_bool.npy"), np.load(ref / tag / "mask_bool.npy")
+        print(f"      mask: {int(mine.sum())} detectors; " + ("identical to the paper's" if (mine == theirs).all() else
+              f"{int((mine != theirs).sum())} detectors differ from the paper's ({int(theirs.sum())}): the detector "
+              "scores are a fresh sample"))
+        for v in ("complete", tag):
+            stage(f"micro-blossom latency, {'complete' if v == 'complete' else 'partial'}, {rec.MB_SHOTS} shots",
+                  (mb_dir / mb_file(v)).exists,
+                  [py, GEN / "run_mb_characterization.py", folder, *([] if v == "complete" else ["--partial", v]),
+                   "--shots", rec.MB_SHOTS, "--seed", S, "--frequency", P["freq_hz"], "--workers", min(W, 8),
+                   "--result-dir", mb_dir], "3b_micro_blossom.log")
+    same_mask = mask_fingerprint(folder, tag) == mask_fingerprint(ref, tag)
+    mean_us = lambda d, v: json.loads((d / mb_file(v)).read_text())["latency"]["parallel"]["mean_us"]
+    lat = {v: (mean_us(mb_dir, v), mean_us(mb_paper, v)) for v in ("complete", tag)}
+    print("      decoder latency, parallel mean: " + ", ".join(
+        f"{'complete' if v == 'complete' else 'partial'} {m:.2f} us (paper {p:.2f})" for v, (m, p) in lat.items()))
+    cs = folder / "control_system"
+    links, prof = cs / f"links_q{CS_Q}_f{CS_F}.json", cs / f"latency_q{CS_Q}_f{CS_F}.json"
+    stage(f"board tree, Q={CS_Q} fanout={CS_F}", links.exists,
+          [py, COMPILER / "gen_control_config.py", folder, "--q", CS_Q, "--fanout", CS_F], "4_control.log", cwd=COMPILER)
+    stage("control-latency profile", prof.exists,
+          [py, alg / "control_latency.py", folder, "--q", CS_Q, "--fanout", CS_F, "--legacy-link", "--save"], "4_control.log")
+    pr = json.loads(prof.read_text())
+    print(f"      control: {pr['layers']} layers {pr['boards_per_layer']}, deliver {pr['deliver_ns']:.1f} ns, "
+          f"gap feedback {pr['gap_feedback_ns']:.1f} ns (paper {P['deliver_ns']:.1f} / {P['gap_feedback_ns']:.1f})")
+
+    # gap table and the operating point selected from it, as the thresholds stage does
+    table = Q / "gap_tables" / name / f"{tag}_s{S}.npz"
+    stage(f"gap table, {shots:,} post-selected shots", lambda: table.exists() and len(np.load(table)["gc"]) >= shots,
+          [py, GEN / "collect_gap_table.py", folder, "--partial", tag, "--shots", shots, "--seed", S,
+           "--chunk", GAP_CHUNK, "--workers", W], "5_gap_table.log")
+    z = np.load(table); gc, gp, err = z["gc"], z["gp"], z["err"]
+    op = select_operating_point(gc, gp, err, tc, REP_REL_TOL, REP_TC_GRID)
+    th, t1, t2, q = op["th_star"], op["t1"], op["t2"], op["q"]
+    print(f"      t_h* = {th} (paper {P['th_star']}); LER-matched bracket [{t1}, {t2}] q = {q:.3f} "
+          f"(paper [{P['t1']}, {P['t2']}] {P['q']:.3f}) {op['note']}")
+
+    # estimator runs at the selected thresholds
+    est_dir = Q / "estimation"
+
+    def estimate(variant, mode_args, what):
+        m = dict(zip(mode_args[::2], mode_args[1::2]))
+        thr = "".join(f"_{k}{m['--' + k]:g}" for k in ("tc", "tl", "th") if "--" + k in m)
+        pattern = f"{variant}__{m['--mode']}{thr}__lat-mb_trace-s{S}_e{E}*.json"
+        found = lambda: sorted((est_dir / name).glob(pattern))
+        stage(what, lambda: bool(found()),
+              [py, GEN / "run_runtime_estimation.py", folder, *([] if variant == "complete" else ["--partial", variant]), *mode_args,
+               "--epochs", E, "--latency", "mb", "--mb-freq", f"{P['freq_hz']:g}", "--mb-seed", mb_seed, "--mb-result-dir", mb_dir,
+               "--trace", "--trace-seed", S, "--workers", W,
+               "--control-latency", prof, "--out-root", Q, "--result-dir", est_dir], "6_estimation.log")
+        return rec.summarize(found()[0])
+    single = {t: estimate("complete", ["--mode", "single", "--tc", t], f"estimator, complete, t_c={t}, {E:,} epochs") for t in sorted({t1, t2})}
+    pcp = estimate(tag, ["--mode", "pcp", "--tc", tc, "--tl", 0, "--th", th], f"estimator, two-stage, t_c={tc:g} t_h={th}, {E:,} epochs")
+    matched = (1 - q) * single[t1]["prep_us"] + q * single[t2]["prep_us"]
+    red = 1 - pcp["prep_us"] / matched
+
+    # comparison with the paper
+    rows = [("t_h*", th, P["th_star"], "d"),
+            (f"LER complete @ t_c={tc:g} (eval half)", op["ler_base"], P["ler_base"], "e"),
+            ("LER two-stage @ t_h* (eval half)", op["ler_pcp"], P["ler_pcp"], "e"),
+            ("LER-matched t_c,b", op["tc_b"], P["tc_b"], "f"),
+            *[(f"prep complete @ t_c={t} (us)", single[t]["prep_us"], P["grid"].get(t), "f") for t in single],
+            ("prep two-stage @ t_h* (us)", pcp["prep_us"], P["prep_pcp"], "f"),
+            ("prep LER-matched complete (us)", matched, P["prep_matched"], "f"),
+            ("iso-LER reduction", red, P["reduction"], "%")]
+    fmt = {"d": "{:d}", "e": "{:.2e}", "f": "{:.2f}", "%": "{:.1%}"}
+    print(f"\n{'':38s} {'yours':>10s} {'paper':>10s} {'deviation':>10s}    (table {len(gc):,} shots, paper {P['table_shots']:,})")
+    for label, mine, theirs, k in rows:
+        dev = "" if theirs is None else (f"{mine - theirs:+d}" if k == "d" else f"{(mine - theirs) * 100:+.1f} pt" if k == "%"
+                                         else f"{mine / theirs - 1:+.1%}")
+        print(f"{label:38s} {fmt[k].format(mine):>10s} {fmt[k].format(theirs) if theirs is not None else '-':>10s} {dev:>10s}")
+    summary = {"circuit": name, "mask": tag, "mask_identical_to_paper": same_mask, "seed": S,
+               "decoder": {"source": "stored" if args.stored_decoder else "measured", "frequency_hz": P["freq_hz"],
+                           "parallel_mean_us": {v: m for v, (m, _) in lat.items()},
+                           "paper_parallel_mean_us": {v: p for v, (_, p) in lat.items()}},
+               "control": {"deliver_ns": pr["deliver_ns"], "gap_feedback_ns": pr["gap_feedback_ns"]},
+               "table": {"file": str(table), "shots": int(len(gc)), "rel_tol": REP_REL_TOL, "tc_grid": REP_TC_GRID,
+                         **{k: v for k, v in op.items() if k != "grid"}, "grid": {str(t): v for t, v in op["grid"].items()}},
+               "complete": {str(t): s for t, s in single.items()}, "two_stage": pcp,
+               "matched_baseline_prep_us": matched, "iso_ler_reduction": red,
+               "paper": P, "epochs": E, "workers": W, "elapsed_s": time.time() - t0}
+    (Q / "summary.json").write_text(json.dumps(summary, indent=1))
+    print(f"\nsummary in {Q / 'summary.json'}; {summary['elapsed_s']:.0f} s")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -338,6 +527,22 @@ def main():
     q = sub.add_parser("quick", help="the method end to end on one small circuit")
     q.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/quick)")
     q.add_argument("--workers", type=int, default=8)
+    rp = sub.add_parser("representative", help="one of the paper's configurations recomputed from scratch")
+    rp.add_argument("--d1", type=int, default=REP_D1, help="cultivation distance")
+    rp.add_argument("--d2", type=int, default=REP_D2, help="escape distance")
+    rp.add_argument("--p", type=float, default=REP_P, help="physical error rate")
+    rp.add_argument("--out-dir", type=pathlib.Path, default=None, help="workspace (default <MAGICFIRM_OUT>/representative)")
+    rp.add_argument("--workers", type=int, default=8)
+    rp.add_argument("--table-shots", type=int, default=None,
+                    help="post-selected shots of the gap table (default: the paper's for this configuration, "
+                         "100M for the flagship, about an hour with 8 workers)")
+    rp.add_argument("--epochs", type=int, default=REP_EPOCHS, help="accepted shots per estimator run")
+    rp.add_argument("--seed", type=int, default=1,
+                    help="sampling seed of the gap table, the attempt trace and the decoder measurement; 0 draws "
+                         "exactly the paper's shots, any other value an independent sample (default 1)")
+    rp.add_argument("--stored-decoder", action="store_true",
+                    help="without the micro-blossom toolchain: use the paper's mask and its stored decoder "
+                         "characterization instead of rebuilding the mask and measuring both decoders")
     fu = sub.add_parser("full", help="the paper's campaigns, resumable")
     fu.add_argument("--stage", nargs="+", metavar="NAME", help="subset, in order: " + " ".join(STAGES))
     fu.add_argument("--dry-run", action="store_true", help="print every command, run nothing")
@@ -351,6 +556,8 @@ def main():
         sys.exit(run_figures(args))
     if args.cmd == "quick":
         sys.exit(run_quick(args))
+    if args.cmd == "representative":
+        sys.exit(run_representative(args))
     sys.exit(run_full(args))
 
 
