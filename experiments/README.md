@@ -36,17 +36,19 @@ Writes every figure and table to `<output dir>/reproduce/figures/`; the
 paper's copies are under `result/figures/`. The table below maps them to
 the paper.
 
-| Paper item | Output files | Script |
-|---|---|---|
-| Gap-shift maps and preparation time vs t_c, with the consumption pipeline | `paper_gap_panels_*` | `figures/fig_gap_shift_and_threshold_sweep.py` |
-| Mask slice before and after closure | `mask_slice_base.svg`, `mask_slice_closure.svg` | `figures/fig_mask_slices.py` |
-| Gap agreement vs mask size | `mask_size.*` | `figures/fig_mask_size_sensitivity.py` |
-| DEM-contraction ablation | `contraction_grid.*` | `figures/fig_dem_contraction_ablation.py` |
-| Preparation time at matched LER vs d_escape and p | `paper_scaling_*` | `figures/fig_iso_ler_scaling.py` |
-| Preparation time vs LER frontiers and their sensitivity | `paper_frontiers_*` | `figures/fig_pareto_frontiers.py` |
-| Mask-construction strategies at matched size | `mask_heuristics_table.*` | `figures/table_mask_strategies.py` |
-| Control configurations and latencies | `control_latency_table.*` | `figures/table_control_latency.py` |
-| FPGA resources per board role | `fpga_resources_table.*` | `figures/table_fpga_resources.py` |
+| Paper | Shows | Output files | Script |
+|---|---|---|---|
+| Fig. 2 | Gap-shift maps, preparation time vs t_c, consumption pipeline | `paper_gap_panels_*` | `figures/fig_gap_shift_and_threshold_sweep.py` |
+| Table 1 | Control configurations and worst-case latencies | `control_latency_table.*` | `figures/table_control_latency.py` |
+| Table 2 | Post-route FPGA resources per board role | `fpga_resources_table.*` | `figures/table_fpga_resources.py` |
+| Table 3 | Mask-construction strategies at matched size | `mask_heuristics_table.*` | `figures/table_mask_strategies.py` |
+| Fig. 4 | Mask slice before and after closure | `mask_slice_base.svg`, `mask_slice_closure.svg` | `figures/fig_mask_slices.py` |
+| Fig. 6 | Gap agreement vs mask size | `mask_size.*` | `figures/fig_mask_size_sensitivity.py` |
+| Fig. 7 | DEM-contraction ablation | `contraction_grid.*` | `figures/fig_dem_contraction_ablation.py` |
+| Fig. 8 | Preparation time at matched LER vs d_escape and p | `paper_scaling_*` | `figures/fig_iso_ler_scaling.py` |
+| Figs. 9, 10 | Preparation-time–LER frontiers (panel a) and their sensitivity (panel b) | `paper_frontiers_*` | `figures/fig_pareto_frontiers.py` |
+
+Figures 1, 3 and 5 are drawings and are not generated.
 
 `--only NAME ...` runs a subset; names are listed by `--help`.
 
