@@ -45,6 +45,7 @@ import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent / "lib"))
 import paths                                                               # noqa: E402
+from naming import FREQ_BY_D2, parse_name, freq_tag                        # noqa: E402
 
 FIG = paths.EXPERIMENTS / "figures"
 R = paths.RESULT
@@ -273,11 +274,19 @@ def full_stage_commands(stage, W, mb_ok):
     elif stage == "estimation":
         cs = ["--cs", f"{CS_Q},{CS_F}"]
         out.append(("baseline + two-stage sweep, 1M epochs", [py, GEN / "run_estimation_campaign.py", *cs, "--epochs", 1_000_000, "--workers", W], None, None))
-        out.append(("operating points, 10M epochs", [py, GEN / "run_estimation_campaign.py", *cs, "--reuse-th-from", R / "runtime_estimation" / "summary.json",
+        out.append(("operating points, 10M epochs", [py, GEN / "run_estimation_campaign.py", *cs, "--reuse-th-from", R / "runtime_estimation" / f"summary_csq{CS_Q}f{CS_F}.json",
                     "--epochs", 10_000_000, "--workers", W], None, None))
     elif stage == "gap_tables":
-        pairs = [(n, t) for n, t, _ in campaign_circuits()] + [p for p in SWEEPS if p not in {(a, b) for a, b, _ in campaign_circuits()}]
-        for n, tag in pairs:
+        chosen = {(n, t) for n, t, _ in campaign_circuits()}
+        for n, tag in sorted(chosen) + [p for p in SWEEPS if p not in chosen]:
+            if (n, tag) not in chosen:       # a sweep mask the campaign did not choose: generate it and measure its decoder first
+                k, f = int(re.search(r"qexp(\d+)", tag).group(1)), FREQ_BY_D2[parse_name(n)[1]]
+                out.append((f"mask {tag} {n}", [py, alg / "gen_partial_mask_dem.py", "--out", C / n, "--base-size", k, "--q-type", "exp", "--closure",
+                            "--contract", "--weight-cutoff", 15.0], (C / n / tag / "contracted.dem").exists, None))
+                mb = R / "mb_characterization" / f"{n}__{tag}__s0_n1000_{freq_tag(f)}_realsched.json"
+                if mb_ok or mb.exists():
+                    out.append((f"micro-blossom {n} {tag}", [py, GEN / "run_mb_characterization.py", C / n, "--partial", tag, "--shots", 1000,
+                                "--seed", 0, "--frequency", f, "--workers", min(W, 8)], mb.exists, None))
             shots = GAP_TABLE_SHOTS.get((n, tag), 20_000_000)
             out.append((f"gap table {n} {tag} {shots // 1_000_000}M", [py, GEN / "collect_gap_table.py", C / n, "--partial", tag, "--shots", shots,
                         "--seed", 0, "--chunk", GAP_CHUNK, "--workers", W], None, None))
@@ -319,7 +328,7 @@ def full_stage_commands(stage, W, mb_ok):
                             "--seed", 0, "--frequency", f, "--workers", min(W, 8)], masked.exists, None))
         out.append(("mask-size table", [py, GEN / "collect_mask_size_table.py"], None, None))
         out.append(("control-parameter sensitivity, d_cultiv 3 flagship", [py, GEN / "run_control_sensitivity.py", "--only", FLAGSHIPS[3],
-                    "--q", 14, 20, "--gbps", 10, 25, "--l-fixed", 100, 157, 300, "--clock", 100, 200, "--legacy-link", "--workers", W], None, None))
+                    "--summary", f"summary_csq{CS_Q}f{CS_F}.json", "--q", 14, 20, "--gbps", 10, 25, "--l-fixed", 100, 157, 300, "--clock", 100, 200, "--legacy-link", "--workers", W], None, None))
     elif stage == "figures":
         out.append(("paper figures and tables", [py, paths.EXPERIMENTS / "reproduce.py", "figures", "--out-dir", R / "figures"], None, None))
     return out

@@ -86,6 +86,34 @@ def _ensure_container() -> None:
 
 _CONTAINER_PATH = "/root/.cargo/bin:/root/.local/share/coursier/bin:/usr/local/bin:/usr/bin:/bin"
 
+_MAKE_WRAPPER = """#!/bin/sh
+# make wrapper for the micro-blossom toolchain container, written by
+# mb_toolchain.py and put first on PATH: SpinalHDL's Verilator backend runs
+# `make -j<all host cores>`, so W workers would launch W x cores compile jobs.
+# Rewrite any -jN / --jobs=N to the per-worker cap MB_COMPILE_CPUS.
+cap="${MB_COMPILE_CPUS:-16}"
+n=$#
+i=0
+while [ $i -lt $n ]; do
+  a="$1"; shift
+  case "$a" in
+    -j|-j[0-9]*|--jobs|--jobs=*) a="-j$cap" ;;
+  esac
+  set -- "$@" "$a"
+  i=$((i+1))
+done
+exec /usr/bin/make "$@"
+"""
+
+
+def _ensure_make_wrapper() -> None:
+    """Write the make wrapper into out/mb/bin when it is missing (fresh checkout)."""
+    f = OUT_MB / "bin" / "make"
+    if not f.exists():
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_text(_MAKE_WRAPPER)
+        f.chmod(0o755)
+
 
 def _exec(cmd: str, *, cwd: pathlib.Path, env: dict[str, str] | None = None,
           timeout: int | None = None) -> str:
@@ -96,15 +124,12 @@ def _exec(cmd: str, *, cwd: pathlib.Path, env: dict[str, str] | None = None,
     [used: internally by every toolchain command (builds, parser, simulator)]
     """
     _ensure_container()
-    # SpinalHDL's Verilator backend compiles with `make -j<availableProcessors>`;
-    # inside the container that is the whole host (128 cores), so N parallel
-    # workers would launch N x 128 compile jobs and swamp the machine. Cap the
-    # processor count the JVM (and hence make -j) sees per worker.
+    _ensure_make_wrapper()
+    # SpinalHDL's Verilator backend compiles with `make -j<all host cores>`, so
+    # N parallel workers would launch N x cores compile jobs. Cap it per worker:
+    # the JVM flag for anything that consults availableProcessors and, decisively,
+    # the make wrapper in out/mb/bin (first on PATH) that rewrites -jN to the cap.
     # MB_COMPILE_CPUS is set by run_mb_characterization from --workers.
-    # Two layers: the JVM flag (for anything that consults availableProcessors)
-    # and, decisively, a `make` wrapper in out/mb/bin (first on PATH) that
-    # rewrites -jN / --jobs=N to the cap — SpinalHDL's cpuCount does not come
-    # from availableProcessors, so the flag alone left `make -j128` in place.
     compile_cpus = os.environ.get("MB_COMPILE_CPUS", "16")
     base_env = {"PATH": f"{OUT_MB / 'bin'}:{_CONTAINER_PATH}",
                 "MB_COMPILE_CPUS": compile_cpus,

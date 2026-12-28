@@ -130,9 +130,10 @@ def main():
             for r in recs:
                 for key, name, _ in SIDES:
                     s = r[key]
+                    ler = r["table"]["eval_half"]["ler_pcp"] if key == "partial" else s["ler"]   # both rows: the held-out table LER the baseline is matched to
                     w.writerow([panel, r["circuit"], r["d1"], r["d2"], r["p"], name, r["th_star"] if key == "partial" else "",
                                 f"{s.get('tc', r['tc']):.2f}", f"{s['gate_us']:.3f}", f"{s['feedback_us']:.3f}",
-                                f"{s['gap_decode_us']:.3f}", f"{s['prep_us']:.3f}", f"{s['ler']:.2e}", f"{r['reduction']:.4f}"])
+                                f"{s['gap_decode_us']:.3f}", f"{s['prep_us']:.3f}", f"{ler:.2e}", f"{r['reduction']:.4f}"])
     print(f"saved {args.out / stem}.{{pdf,png,csv}}  ({len(recs_a)} + {len(recs_b)} entries)")
 
 

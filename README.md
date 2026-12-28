@@ -77,7 +77,7 @@ Everything else runs with the Python environment alone.
 ```bash
 python experiments/reproduce.py figures   # every figure and table from stored results, minutes
 python experiments/reproduce.py quick     # the method end to end on one small circuit, a few minutes
-python experiments/reproduce.py representative   # one paper configuration from scratch, about 1.5 hours
+python experiments/reproduce.py representative   # one paper configuration from scratch, 1.5 to 2 hours
 python experiments/reproduce.py full      # the campaigns, days; --dry-run prints the commands
 ```
 

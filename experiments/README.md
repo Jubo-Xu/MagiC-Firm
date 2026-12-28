@@ -79,7 +79,7 @@ reproduce/quick/
 ### 3. Recompute one of the paper's configurations
 
 ```bash
-python experiments/reproduce.py representative --workers 8                     # the flagship, about 1.5 hours
+python experiments/reproduce.py representative --workers 8                     # the flagship, 1.5 to 2 hours
 python experiments/reproduce.py representative --stored-decoder --seed 0       # the paper's configuration with its stored decoder, no container
 python experiments/reproduce.py representative --d1 3 --d2 13 --p 0.001        # another configuration of the grid
 ```

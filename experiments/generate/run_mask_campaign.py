@@ -43,7 +43,7 @@ sys.path.insert(0, next(str(p / "lib") for p in pathlib.Path(__file__).resolve()
                         if (p / "lib" / "paths.py").is_file()))
 import paths; paths.setup_imports()                                         # noqa: E402,E702
 from naming import parse_name, freq_tag, FREQ_BY_D2                        # noqa: E402
-from campaign import essentials_flags, WC                                  # noqa: E402
+from campaign import essentials_flags, ESSENTIALS, WC                      # noqa: E402
 REPO = paths.REPO
 PY = sys.executable
 CIRCUITS = paths.CIRCUITS
