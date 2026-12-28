@@ -53,13 +53,14 @@ Verilator in a temporary build directory and reports PASS or FAIL.
 
 ```bash
 python hardware/rtl/scripts/gen_cb_tb.py hardware/compiler/control_system/results/<example> --shots 1000
-hardware/rtl/scripts/vsim.sh hardware/rtl/testbench/control_system/generated/<example>/tb_cb.sv \
-    hardware/rtl/src/lib/*.sv hardware/rtl/src/control_system/**/*.sv
+cd hardware/rtl/testbench/control_system/generated/<example>/mem
+verilator --binary --timing -Wno-fatal -f ../files.f --top-module tb_cb -o sim && ./obj_dir/sim
 ```
 
-The generator prints the equivalent raw `verilator` command for people who
-prefer it. `--latency-trace` makes the testbench print the per-board cycle
-counts used by the control-latency model.
+The generator prints this command with the paths filled in. The testbench
+reads its register-file images from the `mem/` directory it runs in, and
+`files.f` lists every source it needs. `--latency-trace` makes the
+testbench print the per-board cycle counts used by the control-latency model.
 
 **3. Synthesize.** `synth/gen_synth.py` builds a self-contained Vivado bundle
 per compiled tree, `synth/run_synth.sh` runs it locally or on a remote

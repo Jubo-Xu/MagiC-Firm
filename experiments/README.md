@@ -123,9 +123,11 @@ Two switches:
   Use it on a machine without the container, or for the exact check below.
 - `--seed` (default 1) seeds the gap table, the attempt trace and the decoder
   measurement. The sampling is deterministic, so `--seed 0` draws exactly the
-  shots the paper used. Together with `--stored-decoder`, every printed value
-  then matches the paper's; this is the way to check the stored results. Any
-  other seed draws an independent sample. The detector scores are not seeded,
+  shots the paper used. Together with `--stored-decoder`, every quantity
+  derived from the table (t_h*, the LERs, t_c,b and q) then matches the
+  paper's exactly, and the preparation times agree to about 0.1% (they are
+  estimated from 200k accepted shots, the paper's from 10M); this is the way
+  to check the stored results. Any other seed draws an independent sample. The detector scores are not seeded,
   so a rebuilt mask differs from the paper's by a few tens of detectors at
   its boundary; the run prints how many.
 

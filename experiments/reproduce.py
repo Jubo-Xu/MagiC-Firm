@@ -495,7 +495,7 @@ def run_representative(args) -> int:
     stage(f"gap table, {shots:,} post-selected shots", lambda: table.exists() and len(np.load(table)["gc"]) >= shots,
           [py, GEN / "collect_gap_table.py", folder, "--partial", tag, "--shots", shots, "--seed", S,
            "--chunk", GAP_CHUNK, "--workers", W], "5_gap_table.log")
-    z = np.load(table); gc, gp, err = z["gc"], z["gp"], z["err"]
+    z = np.load(table); gc, gp, err = (z[k][:shots] for k in ("gc", "gp", "err"))   # chunks are seeded by index: the first N rows are the N-shot table
     op = select_operating_point(gc, gp, err, tc, REP_REL_TOL, REP_TC_GRID)
     th, t1, t2, q = op["th_star"], op["t1"], op["t2"], op["q"]
     print(f"      t_h* = {th} (paper {P['th_star']}); LER-matched bracket [{t1}, {t2}] q = {q:.3f} "
@@ -507,8 +507,10 @@ def run_representative(args) -> int:
     def estimate(variant, mode_args, what):
         m = dict(zip(mode_args[::2], mode_args[1::2]))
         thr = "".join(f"_{k}{m['--' + k]:g}" for k in ("tc", "tl", "th") if "--" + k in m)
-        pattern = f"{variant}__{m['--mode']}{thr}__lat-mb_trace-s{S}_e{E}*.json"
-        found = lambda: sorted((est_dir / name).glob(pattern))
+        base = f"{variant}__{m['--mode']}{thr}__lat-mb_trace-s{S}_e{E}"
+        # exact epochs; any worker count (the partition changes only the shot order); optional _cs tag
+        found = lambda: sorted(p for p in (est_dir / name).glob(f"{base}*.json")
+                               if re.fullmatch(r"(_w\d+)?(_cs\w+)?", p.name[len(base):-5]))
         stage(what, lambda: bool(found()),
               [py, GEN / "run_runtime_estimation.py", folder, *([] if variant == "complete" else ["--partial", variant]), *mode_args,
                "--epochs", E, "--latency", "mb", "--mb-freq", f"{P['freq_hz']:g}", "--mb-seed", mb_seed, "--mb-result-dir", mb_dir,
