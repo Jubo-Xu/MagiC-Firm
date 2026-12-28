@@ -21,7 +21,7 @@ call it.
 
 ## Reproducing the paper
 
-Three levels, from cheapest to most complete. All need the setup in the
+Four levels, from cheapest to most complete. All need the setup in the
 [root README](../README.md).
 
 ### 1. Redraw the figures from stored results
