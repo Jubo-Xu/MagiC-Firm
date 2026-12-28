@@ -452,7 +452,7 @@ def run_representative(args) -> int:
     # inputs: circuit, scores, mask, control tree and latencies
     stage("circuit folder + gap DEM", lambda: (folder / "postselected_detectors.json").exists(),
           [py, GEN / "gen_circuit_folders.py", "--d1", P["d1"], "--d2", P["d2"], "--p", P["p"], "--out-root", Q / "circuits"], "1_circuit.log")
-    mb_file = lambda v: f"{name}__{v}__s{mb_seed}_n{rec.MB_SHOTS}_{freq_tag(P['freq_hz'])}_realsched.json"
+    mb_file = lambda v, seed=mb_seed: f"{name}__{v}__s{seed}_n{rec.MB_SHOTS}_{freq_tag(P['freq_hz'])}_realsched.json"
     if args.stored_decoder:
         if not (folder / tag / "contracted.dem").exists():
             shutil.copytree(ref / tag, folder / tag)
@@ -476,8 +476,8 @@ def run_representative(args) -> int:
                    "--shots", rec.MB_SHOTS, "--seed", S, "--frequency", P["freq_hz"], "--workers", min(W, 8),
                    "--result-dir", mb_dir], "3b_micro_blossom.log")
     same_mask = mask_fingerprint(folder, tag) == mask_fingerprint(ref, tag)
-    mean_us = lambda d, v: json.loads((d / mb_file(v)).read_text())["latency"]["parallel"]["mean_us"]
-    lat = {v: (mean_us(mb_dir, v), mean_us(mb_paper, v)) for v in ("complete", tag)}
+    mean_us = lambda f: json.loads(f.read_text())["latency"]["parallel"]["mean_us"]
+    lat = {v: (mean_us(mb_dir / mb_file(v)), mean_us(mb_paper / mb_file(v, 0))) for v in ("complete", tag)}   # the paper's files are seed 0
     print("      decoder latency, parallel mean: " + ", ".join(
         f"{'complete' if v == 'complete' else 'partial'} {m:.2f} us (paper {p:.2f})" for v, (m, p) in lat.items()))
     cs = folder / "control_system"
