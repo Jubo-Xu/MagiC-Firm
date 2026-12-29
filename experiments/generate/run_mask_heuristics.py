@@ -123,7 +123,8 @@ def main():
     folder = args.folder.resolve()
     ref_stats = json.loads((folder / args.ref / "stats.json").read_text())
     n = args.size or int(ref_stats["mask"]["mask_sum"])
-    circuit = stim.Circuit.from_file(next(folder.glob("*.stim")))
+    ps = json.loads((folder / "postselected_detectors.json").read_text())
+    circuit = stim.Circuit.from_file(folder / ps["circuit_file"])      # the cultivation circuit, not gap_circuit.stim
     print(f"{folder.name}: size target N = {n} ({'fixed' if args.size else 'from ' + args.ref})")
 
     variants = {}

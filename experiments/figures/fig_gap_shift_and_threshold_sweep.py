@@ -114,7 +114,8 @@ def main():
     active = counts > 0; dev = np.where(active, mg - mean, 0.0)
     L = float(np.quantile(np.abs(dev[active]), args.clip_quantile))
     norm = colors.Normalize(-L, L, clip=True); cmap = plt.get_cmap(args.cmap)
-    circuit = stim.Circuit.from_file(next((paths.CIRCUITS / doc["folder"]).glob("*.stim")))
+    folder = paths.CIRCUITS / doc["folder"]
+    circuit = stim.Circuit.from_file(folder / json.loads((folder / "postselected_detectors.json").read_text())["circuit_file"])
     codes = {t: c.with_transformed_coords(lambda e: e * (1 + 1j)) for t, c in gen.circuit_to_cycle_code_slices(circuit).items()}   # axis-aligned squares, as in the SVGs
     sweep = json.loads(args.sweep.read_text())
     rows = sorted(sweep["single"], key=lambda r: r["tc"])
