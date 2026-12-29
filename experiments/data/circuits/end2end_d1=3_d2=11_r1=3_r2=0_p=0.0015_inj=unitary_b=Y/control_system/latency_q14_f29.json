@@ -1,4 +1,5 @@
 {
+ "tag": "q14f29",
  "circuit": "end2end_d1=3_d2=11_r1=3_r2=0_p=0.0015_inj=unitary_b=Y",
  "q": 14,
  "fanout": 29,
@@ -25,12 +26,12 @@
   "root_own": 1,
   "relay": 1
  },
- "deliver_ns": 417.0,
- "verdict_down_ns": 347.2,
- "gap_feedback_ns": 357.2,
+ "deliver_ns": 403.8,
+ "verdict_down_ns": 334.0,
+ "gap_feedback_ns": 344.0,
  "ps_feedback_ns": {
-  "0": 754.4,
-  "1": 784.2
+  "0": 728.0,
+  "1": 757.8
  },
  "stage_boards": {
   "0": 1000,

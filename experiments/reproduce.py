@@ -269,7 +269,7 @@ def full_stage_commands(stage, W, mb_ok):
         for n, _, _ in campaign_circuits() or [(f.name, None, None) for f in sorted(C.glob("end2end_*"))]:
             links = C / n / "control_system" / f"links_q{CS_Q}_f{CS_F}.json"
             out.append((f"board tree {n}", [py, COMPILER / "gen_control_config.py", C / n, "--q", CS_Q, "--fanout", CS_F], links.exists, COMPILER))
-            out.append((f"latency profile {n}", [py, alg / "control_latency.py", C / n, "--q", CS_Q, "--fanout", CS_F, "--legacy-link", "--save"],
+            out.append((f"latency profile {n}", [py, alg / "control_latency.py", C / n, "--q", CS_Q, "--fanout", CS_F, "--save"],
                         profile_of(n).exists, None))
     elif stage == "estimation":
         cs = ["--cs", f"{CS_Q},{CS_F}"]
@@ -315,8 +315,6 @@ def full_stage_commands(stage, W, mb_ok):
                 out.append((f"mask accuracy {n} {tag}", [py, GEN / "collect_mask_ablation.py", C / n, "--partial", tag, "--shots", 200_000, "--seed", 0, "--workers", W],
                             (R / "mask_ablation" / "accuracy" / n / f"{tag}_s0.json").exists, None))
         for n, tag, f in campaign_circuits():
-            if not n.startswith("end2end_d1=3_"):
-                continue
             out.append((f"mask accuracy {n} {tag}", [py, GEN / "collect_mask_ablation.py", C / n, "--partial", tag, "--shots", 200_000, "--seed", 0, "--workers", W],
                         (R / "mask_ablation" / "accuracy" / n / f"{tag}_s0.json").exists, None))
             out.append((f"pymatching latency {n} {tag}", [py, GEN / "collect_pymatching_latency.py", C / n, "--partial", tag],
@@ -328,7 +326,7 @@ def full_stage_commands(stage, W, mb_ok):
                             "--seed", 0, "--frequency", f, "--workers", min(W, 8)], masked.exists, None))
         out.append(("mask-size table", [py, GEN / "collect_mask_size_table.py"], None, None))
         out.append(("control-parameter sensitivity, d_cultiv 3 flagship", [py, GEN / "run_control_sensitivity.py", "--only", FLAGSHIPS[3],
-                    "--summary", f"summary_csq{CS_Q}f{CS_F}.json", "--q", 14, 20, "--gbps", 10, 25, "--l-fixed", 100, 157, 300, "--clock", 100, 200, "--legacy-link", "--workers", W], None, None))
+                    "--summary", f"summary_csq{CS_Q}f{CS_F}.json", "--q", 14, 20, "--gbps", 10, 25, "--l-fixed", 100, 157, 300, "--clock", 100, 200, "--workers", W], None, None))
     elif stage == "figures":
         out.append(("paper figures and tables", [py, paths.EXPERIMENTS / "reproduce.py", "figures", "--out-dir", R / "figures"], None, None))
     return out
@@ -494,7 +492,7 @@ def run_representative(args) -> int:
     stage(f"board tree, Q={CS_Q} fanout={CS_F}", links.exists,
           [py, COMPILER / "gen_control_config.py", folder, "--q", CS_Q, "--fanout", CS_F], "4_control.log", cwd=COMPILER)
     stage("control-latency profile", prof.exists,
-          [py, alg / "control_latency.py", folder, "--q", CS_Q, "--fanout", CS_F, "--legacy-link", "--save"], "4_control.log")
+          [py, alg / "control_latency.py", folder, "--q", CS_Q, "--fanout", CS_F, "--save"], "4_control.log")
     pr = json.loads(prof.read_text())
     print(f"      control: {pr['layers']} layers {pr['boards_per_layer']}, deliver {pr['deliver_ns']:.1f} ns, "
           f"gap feedback {pr['gap_feedback_ns']:.1f} ns (paper {P['deliver_ns']:.1f} / {P['gap_feedback_ns']:.1f})")

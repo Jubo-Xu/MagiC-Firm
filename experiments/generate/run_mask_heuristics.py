@@ -1,17 +1,17 @@
 #!/usr/bin/env python3
-"""Mask-ablation step 1: four mask heuristics at (about) the same number of
-detectors, compared by partial-gap accuracy on the complete DEM
+"""Mask-ablation step 1: the paper's three mask heuristics (Table 3) at (about) the
+same number of detectors, compared by partial-gap accuracy on the complete DEM
 (collect_mask_ablation.py: P(g_m = g_c), P(<), P(>); contracted numbers stored too).
 
 Per circuit (size target N = the campaign's Q_exp+closure mask):
     qexp_cl      Q_exp(K_Q) + closure           (the campaign mask; --ref tag)
     qexp         Q_exp(N)                       (no closure)
-    gap_impact   top-N detectors of the gap-impact ranking: detectors sorted by the mean
-                 complete gap of the accepted shots in which they fired, ascending
-                 (run_gap_sensitivity.py output), among detectors that fired >= --min-count times
     handmade     rectangular space-time region in the escape stage (--base region), geometry
                  searched for the mask size closest to N
-All four are contracted identically (wc 15) so the mask is the only variable.
+All are contracted identically (wc 15) so the mask is the only variable.
+A fourth variant not in the paper, gap_impact (top-N of the gap-impact ranking from
+run_gap_sensitivity.py, among detectors fired >= --min-count times), runs only when
+named in --kinds.
 
     python experiments/generate/run_mask_heuristics.py experiments/data/circuits/<config> --ref partial_qexp250_cl_wc15 \
         [--shots 200000 --workers 32]
@@ -117,8 +117,8 @@ def main():
     ap.add_argument("--size", type=int, default=None,
                     help="fixed size target N (default: the size of --ref). When it differs from --ref's size, the "
                          "Q_exp+closure variant is rebuilt by searching K_Q so that the CLOSED mask lands on N")
-    ap.add_argument("--kinds", nargs="+", default=["qexp_cl", "qexp", "gap_impact", "handmade"],
-                    help="variants to build/evaluate (gap_impact needs run_gap_sensitivity.py output)")
+    ap.add_argument("--kinds", nargs="+", default=["qexp_cl", "qexp", "handmade"],
+                    help="variants to build/evaluate; gap_impact (not in the paper) needs run_gap_sensitivity.py output")
     args = ap.parse_args()
     folder = args.folder.resolve()
     ref_stats = json.loads((folder / args.ref / "stats.json").read_text())

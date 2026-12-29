@@ -125,7 +125,7 @@ Two switches:
   measurement. The sampling is deterministic, so `--seed 0` draws exactly the
   shots the paper used. Together with `--stored-decoder`, every quantity
   derived from the table (t_h*, the LERs, t_c,b and q) then matches the
-  paper's exactly, and the preparation times agree to about 0.1% (they are
+  paper's exactly, and the preparation times agree to about 0.2% (they are
   estimated from 200k accepted shots, the paper's from 1M to 10M); this is the way
   to check the stored results. Any other seed draws an independent sample. The detector scores are not seeded,
   so a rebuilt mask differs from the paper's by a few tens of detectors at
